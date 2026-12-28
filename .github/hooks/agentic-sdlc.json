@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "prompt",
+        "prompt": "/start-agentic-sdlc"
+      }
+    ],
+    "preToolUse": [
+      {
+        "type": "command",
+        "powershell": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./scripts/hitl-pretool-hook.ps1",
+        "bash": "pwsh -NoProfile -File ./scripts/hitl-pretool-hook.ps1",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}

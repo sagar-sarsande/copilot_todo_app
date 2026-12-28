@@ -1,0 +1,48 @@
+﻿{
+    "schemaVersion":  1,
+    "workflow":  "agentic-sdlc",
+    "currentStage":  "pr",
+    "updatedAt":  "2026-12-28T17:23:47.0691779Z",
+    "stages":  {
+                   "requirements":  {
+                                        "status":  "approved",
+                                        "artifact":  "docs/requirements.md",
+                                        "approval":  "C:\\Users\\SagarSarsande\\Desktop\\Capston_Projects\\copilot_captton_projects\\scripts\\..\\docs\\checkpoints\\requirements-approval.md"
+                                    },
+                   "architecture":  {
+                                        "status":  "approved",
+                                        "artifact":  "docs/architecture.md",
+                                        "approval":  "C:\\Users\\SagarSarsande\\Desktop\\Capston_Projects\\copilot_captton_projects\\scripts\\..\\docs\\checkpoints\\architecture-approval.md"
+                                    },
+                   "design-review":  {
+                                         "status":  "approved",
+                                         "artifact":  "docs/design-review.md",
+                                         "approval":  "C:\\Users\\SagarSarsande\\Desktop\\Capston_Projects\\copilot_captton_projects\\scripts\\..\\docs\\checkpoints\\design-review-approval.md"
+                                     },
+                   "planning":  {
+                                    "status":  "approved",
+                                    "artifact":  "docs/impl-plan.md",
+                                    "approval":  "C:\\Users\\SagarSarsande\\Desktop\\Capston_Projects\\copilot_captton_projects\\scripts\\..\\docs\\checkpoints\\planning-approval.md"
+                                },
+                   "implementation":  {
+                                          "status":  "approved",
+                                          "artifact":  null,
+                                          "approval":  "C:\\Users\\SagarSarsande\\Desktop\\Capston_Projects\\copilot_captton_projects\\scripts\\..\\docs\\checkpoints\\implementation-approval.md"
+                                      },
+                   "review":  {
+                                  "status":  "approved",
+                                  "artifact":  "docs/code-review.md",
+                                  "approval":  "C:\\Users\\SagarSarsande\\Desktop\\Capston_Projects\\copilot_captton_projects\\scripts\\..\\docs\\checkpoints\\review-approval.md"
+                              },
+                   "verify":  {
+                                  "status":  "approved",
+                                  "artifact":  "docs/test-evidence.md",
+                                  "approval":  "C:\\Users\\SagarSarsande\\Desktop\\Capston_Projects\\copilot_captton_projects\\scripts\\..\\docs\\checkpoints\\verify-approval.md"
+                              },
+                   "pr":  {
+                              "status":  "approved",
+                              "artifact":  "docs/pr-description.md",
+                              "approval":  "C:\\Users\\SagarSarsande\\Desktop\\Capston_Projects\\copilot_captton_projects\\scripts\\..\\docs\\checkpoints\\pr-approval.md"
+                          }
+               }
+}
