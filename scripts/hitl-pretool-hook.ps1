@@ -43,6 +43,13 @@ if ($toolArgs -eq '{}' -or $toolArgs -eq '[]') {
   exit 0
 }
 
+$readOnlyGitHubTool = $toolName -match '(?i)^(github-mcp-server-(get_|list_|search_|list-copilot))'
+$githubMutationTool = $toolName -match '(?i)^(github-mcp-server-|github_)' -and -not $readOnlyGitHubTool
+if ($githubMutationTool) {
+  @{ permissionDecision = 'deny'; permissionDecisionReason = 'Blocked: GitHub MCP mutation tools require a separately approved and auditable external-write action.' } | ConvertTo-Json -Compress
+  exit 0
+}
+
 $checkpointDir = Join-Path $PSScriptRoot '..\docs\checkpoints'
 $prApprovalPath = Join-Path $checkpointDir 'pr-approval.md'
 $draftPrApproved = $false
@@ -52,6 +59,7 @@ if (Test-Path -LiteralPath $prApprovalPath) {
     $prApproval -match '(?im)^(?:\uFEFF)?# Approval:[ \t]*pr[ \t]*\r?$' -and
     $prApproval -match '(?im)^- Status:[ \t]*approved[ \t]*\r?$' -and
     $prApproval -match '(?im)^- Human:[ \t]*\S[^\r\n]*\r?$' -and
+    $prApproval -notmatch '(?im)^- Human:[ \t]*(?:Human|test|unknown|automated|agent)[ \t]*\r?$' -and
     $prApproval -match '(?im)^- Decision:[ \t]*Draft PR approved[ \t]*\r?$' -and
     $prApproval -match '(?im)^- Conditions:[ \t]*Create a draft PR only; do not mark it ready[ \t]*\r?$'
   )

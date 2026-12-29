@@ -10,6 +10,17 @@ param(
 $checkpointDir = Join-Path $PSScriptRoot '..\docs\checkpoints'
 New-Item -ItemType Directory -Path $checkpointDir -Force | Out-Null
 
+if (-not [Environment]::UserInteractive) {
+  throw 'Approval requires an interactive human confirmation; automated agent execution is not allowed.'
+}
+if ($Human -match '^(Human|test|unknown|automated|agent)$') {
+  throw 'Approval Human value must identify a real human, not a generic agent or test identifier.'
+}
+$confirmation = Read-Host "Type APPROVE:$Stage to approve this stage"
+if ($confirmation -ne "APPROVE:$Stage") {
+  throw "Approval cancelled: exact confirmation APPROVE:$Stage was not provided."
+}
+
 $content = @"
 # Approval: $Stage
 - Status: $Status

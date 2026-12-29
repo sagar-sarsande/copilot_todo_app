@@ -24,7 +24,7 @@ function New-HookFixture {
     @'
 # Approval: pr
 - Status: approved
-- Human: test
+- Human: Repository maintainer
 - Timestamp: 2026-01-01T00:00:00Z
 - Decision: Draft PR approved
 - Conditions: Create a draft PR only; do not mark it ready
@@ -241,6 +241,7 @@ try {
   Assert-RawPayloadDenied 'empty object arguments denied' $approvedHook '{"toolName":"powershell","toolArgs":{}}'
   Assert-RawPayloadDenied 'empty array arguments denied' $approvedHook '{"toolName":"powershell","toolArgs":[]}'
   Assert-RawPayloadDecision 'object-shaped branch publication allowed' $approvedHook '{"toolName":"powershell","toolArgs":{"command":"git push origin feature/test","description":"Push feature branch"}}' $false
+  Assert-RawPayloadDenied 'GitHub MCP mutation tool denied' $approvedHook '{"toolName":"github-mcp-server-create_pull_request","toolArgs":{"owner":"example","repo":"example"}}'
 } finally {
   if (Test-Path -LiteralPath $testRoot) {
     Remove-Item -LiteralPath $testRoot -Recurse -Force

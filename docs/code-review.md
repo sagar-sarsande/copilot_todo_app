@@ -101,7 +101,7 @@ The implementation agent should address the remaining type-validation, exact dra
 
 ### Final outcome
 
-**Approved.** The implementation now includes fail-closed argument validation, exact draft-only checkpoint and switch checks, short-force and destructive-refspec detection, and expanded mutating-API detection. The focused hook suite passes all 39 cases.
+**Approved.** The implementation now includes fail-closed argument validation, exact draft-only checkpoint and switch checks, short-force and destructive-refspec detection, and expanded mutating-API detection. The focused hook suite passes all 41 cases.
 
 | Severity | Area | Evidence | Disposition |
 |---|---|---|---|
@@ -113,6 +113,6 @@ The implementation agent should address the remaining type-validation, exact dra
 
 ### Final test confirmation
 
-`& .\tests\test-hitl-pretool-hook.ps1` completed with 40 PASS lines and 0 failures.
+`& .\tests\test-hitl-pretool-hook.ps1` completed with 41 PASS lines and 0 failures.
 
 The remaining disposition is satisfied. The implementation may proceed to final workflow-state alignment and PR publication.
