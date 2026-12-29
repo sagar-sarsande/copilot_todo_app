@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 from typing import Optional
+from urllib.parse import urlsplit
 
 import httpx
 from dotenv import load_dotenv
@@ -33,6 +34,16 @@ def _require(value: Optional[str], name: str) -> str:
     return value
 
 
+def _require_base_url(value: Optional[str], name: str) -> str:
+    base_url = _require(value, name).rstrip("/")
+    parsed = urlsplit(base_url)
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        raise RuntimeError(f"Invalid base URL in {name}: use an absolute HTTP(S) URL")
+    if parsed.username or parsed.password or parsed.query or parsed.fragment:
+        raise RuntimeError(f"Credential-bearing or unsafe URL is not allowed in {name}")
+    return base_url
+
+
 def _require_write_approval(stage: str) -> Path:
     approval = CHECKPOINT_DIR / f"{stage}-approval.md"
     if not approval.is_file():
@@ -46,7 +57,7 @@ def _require_write_approval(stage: str) -> Path:
 @mcp.tool()
 async def jira_get_issue(issue_key: str) -> dict:
     """Read a Jira issue from the configured Jira project."""
-    base_url = _require(os.getenv("JIRA_BASE_URL"), "JIRA_BASE_URL").rstrip("/")
+    base_url = _require_base_url(os.getenv("JIRA_BASE_URL"), "JIRA_BASE_URL")
     token = _require(os.getenv("JIRA_PAT"), "JIRA_PAT")
     async with httpx.AsyncClient(timeout=30) as client:
         response = await client.get(
@@ -61,7 +72,7 @@ async def jira_get_issue(issue_key: str) -> dict:
 async def jira_create_issue(title: str, description: str, approved_stage: str = "planning") -> dict:
     """Create a Jira Task only after the named stage approval exists."""
     _require_write_approval(approved_stage)
-    base_url = _require(os.getenv("JIRA_BASE_URL"), "JIRA_BASE_URL").rstrip("/")
+    base_url = _require_base_url(os.getenv("JIRA_BASE_URL"), "JIRA_BASE_URL")
     project = _require(os.getenv("JIRA_PROJECT_KEY"), "JIRA_PROJECT_KEY")
     token = _require(os.getenv("JIRA_PAT"), "JIRA_PAT")
     payload = {
@@ -85,7 +96,7 @@ async def jira_create_issue(title: str, description: str, approved_stage: str = 
 @mcp.tool()
 async def confluence_get_page(page_id: str) -> dict:
     """Read a Confluence page by ID."""
-    base_url = _require(os.getenv("CONFLUENCE_BASE_URL"), "CONFLUENCE_BASE_URL").rstrip("/")
+    base_url = _require_base_url(os.getenv("CONFLUENCE_BASE_URL"), "CONFLUENCE_BASE_URL")
     token = _require(os.getenv("CONFLUENCE_PAT"), "CONFLUENCE_PAT")
     async with httpx.AsyncClient(timeout=30) as client:
         response = await client.get(
@@ -100,7 +111,7 @@ async def confluence_get_page(page_id: str) -> dict:
 async def confluence_create_page(title: str, body: str, approved_stage: str = "architecture") -> dict:
     """Create a Confluence page only after the named stage approval exists."""
     _require_write_approval(approved_stage)
-    base_url = _require(os.getenv("CONFLUENCE_BASE_URL"), "CONFLUENCE_BASE_URL").rstrip("/")
+    base_url = _require_base_url(os.getenv("CONFLUENCE_BASE_URL"), "CONFLUENCE_BASE_URL")
     space = _require(os.getenv("CONFLUENCE_SPACE_KEY"), "CONFLUENCE_SPACE_KEY")
     parent = _require(os.getenv("CONFLUENCE_PARENT_PAGE_ID"), "CONFLUENCE_PARENT_PAGE_ID")
     token = _require(os.getenv("CONFLUENCE_PAT"), "CONFLUENCE_PAT")

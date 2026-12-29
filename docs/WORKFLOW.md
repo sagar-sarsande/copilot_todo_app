@@ -23,9 +23,8 @@ Use `/record-hitl-approval` or the approval script. The approval must contain `S
 
 ## External Integrations
 
-- Jira project: `EPMCDMETST`
-- Confluence parent page: `3046524632`
-- GitHub repository: `sagar-sarsande/copilot_todo_app`
+- Jira project: configured through `JIRA_PROJECT_KEY` in `.env`
+- Confluence parent page: configured through `CONFLUENCE_PARENT_PAGE_ID` in `.env`
 - PR behavior: draft only until a separate human approval marks it ready.
 
 Credentials belong in environment variables, not in repository files.

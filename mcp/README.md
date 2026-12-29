@@ -12,15 +12,15 @@ The project MCP configuration is in the root `mcp.json` file.
 
 The local server loads `.env` from the repository root.
 
-- `JIRA_BASE_URL=https://jiraeu.epam.com`
-- `JIRA_PROJECT_KEY=EPMCDMETST`
+- `JIRA_BASE_URL`
+- `JIRA_PROJECT_KEY`
 - `JIRA_PAT`
 - `JIRA_USER` optional
-- `CONFLUENCE_BASE_URL=https://kb.epam.com`
+- `CONFLUENCE_BASE_URL`
 - `CONFLUENCE_PAT`
 - `CONFLUENCE_USER` optional
 - `CONFLUENCE_SPACE_KEY`
-- `CONFLUENCE_PARENT_PAGE_ID=3046524632`
+- `CONFLUENCE_PARENT_PAGE_ID`
 
 GitHub authentication is managed by the official GitHub MCP server and must not be written to `mcp.json` or `.env`.
 

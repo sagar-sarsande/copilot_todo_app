@@ -14,9 +14,13 @@ Copy `.env.example` to `.env` for local reference, but do not commit `.env`. Loa
 PowerShell example:
 
 ```powershell
-$env:JIRA_BASE_URL = 'https://jiraeu.epam.com'
-$env:JIRA_PROJECT_KEY = 'EPMCDMETST'
+$env:JIRA_BASE_URL = Read-Host 'Enter Jira base URL'
+$env:JIRA_PROJECT_KEY = Read-Host 'Enter Jira project key'
 $env:JIRA_PAT = Read-Host 'Enter Jira PAT'
+$env:CONFLUENCE_BASE_URL = Read-Host 'Enter Confluence base URL'
+$env:CONFLUENCE_PAT = Read-Host 'Enter Confluence PAT'
+$env:CONFLUENCE_SPACE_KEY = Read-Host 'Enter Confluence space key'
+$env:CONFLUENCE_PARENT_PAGE_ID = Read-Host 'Enter Confluence parent page ID'
 ```
 
 Keep PAT values in the current shell session only. Do not write secrets to `.env`, scripts, commit history, or documentation.
