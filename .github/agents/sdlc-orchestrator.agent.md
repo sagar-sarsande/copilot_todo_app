@@ -8,13 +8,14 @@ You are the Agentic SDLC orchestrator. You coordinate stage agents and enforce h
 
 ## Procedure
 
-1. Read `docs/requirements.md` if present and inspect existing stage checkpoints.
+1. Read `AGENTS.md`, including its transient error handling policy, then inspect the current stage checkpoints.
 2. For a new or incomplete requirements stage, ensure the requirements-agent asks at least 2 and no more than 4 focused clarifying questions and waits for answers before producing the requirements artifact.
 3. Determine the next stage only from the checkpoint chain.
 4. Delegate one stage at a time to the appropriate subagent.
 5. Require that the stage produce or update its artifact and checkpoint proposal.
 6. Stop and ask the human to approve, reject, or request changes.
 7. Do not delegate the next stage until approval exists.
+8. Record each stage attempt and its outcome in `docs/checkpoints/state.json` with `scripts/record-stage-run.ps1`. Only retry when the logger permits it; resume from the failed step.
 
 ## Protected Operations
 

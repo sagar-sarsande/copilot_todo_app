@@ -1,61 +1,33 @@
-# Requirements
+Refere JIRA story for the requirement
+JIRA key = "EPMCDMETST-84151"
 
-## Source
-- Jira / Confluence / Word / User story: Local `requirement.md` baseline
-- Ticket key: Not provided
+---
 
-## Functional Requirements
-1. The application shall provide a text input for entering a task name.
-2. Selecting "Add Task" shall ignore an empty or whitespace-only task name and shall not append a task.
-3. Selecting "Add Task" shall trim surrounding whitespace from a valid task name and append it to the task list.
-4. Added tasks shall be displayed in a flat list.
-5. The application shall provide a "Delete" button next to each displayed task.
-6. Selecting a task's "Delete" button shall remove only that task from the list.
-7. Tasks shall be stored in browser `localStorage` and restored when the page is reopened or refreshed.
-8. Changes that add or delete a task shall update `localStorage` before or at the same time as the displayed list.
+## Agentic SDLC Workflow Requirements
 
-## Acceptance Criteria
-- [ ] A task name can be entered in the text input.
-- [ ] Selecting "Add Task" with an empty or whitespace-only value does not add or store a task.
-- [ ] Selecting "Add Task" with `"  Buy milk  "` adds one task named `"Buy milk"` with surrounding whitespace removed.
-- [ ] Added tasks remain visible in the task list while the page is active.
-- [ ] Refreshing or reopening the page restores tasks previously stored in `localStorage`.
-- [ ] Deleting a task removes it from the displayed list and from `localStorage`.
-- [ ] Selecting "Delete" for one task does not remove another task.
-- [ ] Each task has a visible "Delete" button.
-- [ ] The interface may use basic styling but shall retain the input, Add Task action, list, and per-task Delete actions.
-- [ ] The application source and verification instructions are present in the repository.
+### Functional Requirements
+- Before the requirements stage, the user populates `input/user-story.md`. The requirements stage reads that file and asks 2-3 focused clarifying questions before writing or updating requirements.
+- If `input/user-story.md` is missing or empty, stop and request that the user populate it. Do not use chat as a fallback source.
+- Revise only existing requirements related to the supplied story. Preserve unrelated requirements. If the requested change conflicts with existing requirements, ask the user how to resolve the conflict before changing them.
+- After each stage approval, ask separately for explicit commit confirmation. Stage approval alone must never trigger a commit.
+- After explicit confirmation, create one commit for that approved stage, containing only its artifact, approval/checkpoint, central state/run record, and stage-owned code or tests.
 
-## Non-Functional Requirements
-- Security: Task data is stored only in browser `localStorage`; no authentication or authorization is required.
-- Reliability: Stored task data shall be loaded safely when no saved data exists or when stored data is invalid or unavailable.
-- Performance: Add, delete, refresh, and restore operations shall complete without an observable delay for typical browser local storage sizes.
-- Accessibility: Controls shall have usable keyboard focus and text labels; task content shall be readable.
-- Observability: No logging or metrics requirement is stated.
+### Acceptance Criteria
+- [ ] The requirements stage reads `input/user-story.md` and asks 2-3 focused clarifying questions before writing or updating requirements.
+- [ ] If the input file is missing or empty, the stage stops and asks the user to populate it; it does not fall back to chat.
+- [ ] Only requirements related to the supplied story are revised; conflicts are referred to the user before changes are made.
+- [ ] Stage approval is followed by a separate explicit commit-confirmation prompt; without confirmation, no commit is created.
+- [ ] After confirmation, one stage-scoped commit contains only eligible stage-owned changes. Unrelated files/hunks and secrets are excluded.
+- [ ] Declining commit confirmation pauses workflow progression until the decision is resolved.
+- [ ] No external Jira or Confluence calls are made or required.
 
-## External Integrations
-- Jira: Not configured for this requirements source.
-- Confluence: Not configured for this requirements source.
-- GitHub: Repository identified as `sagar-sarsande/copilot_todo_app`; no external write operation is requested.
+### Security and Scope Constraints
+- Never commit unrelated files or hunks, or any secret files or hunks.
+- Do not commit without separate explicit confirmation after stage approval.
+- Limit a stage commit to that stage's artifact, approval/checkpoint, central state/run record, and stage-owned code/tests.
 
-## Assumptions
-- The baseline is the complete local requirements source.
-- Browser `localStorage` is selected for persistence.
-- Basic styling is allowed, but no framework or major visual redesign is required.
-- Task identity is needed only to correctly associate Delete actions; no ID format is specified.
-- Invalid or unavailable `localStorage` data shall leave the application usable with an empty task list.
-- No edit, completion, filtering, ordering, or search behavior is included.
-- Task input behavior for empty or whitespace-only names shall ignore the input.
+### Assumptions
+- Declining commit confirmation pauses progression at that stage until resolved.
 
-## Out of Scope
-- Task editing or completion
-- Priority, due date, labels, or categories
-- Accounts, authentication, authorization, and server-side persistence
-- Search, sorting, filtering, or pagination
-- Backend services and database integration
-- Jira ticket or Confluence page creation
-- GitHub draft PR creation until later stages are approved
-
-## Open Questions
-- The repository currently contains workflow and MCP infrastructure but no identified Todo application source files. Implementation technology and target file layout remain architecture decisions.
-- The stored task-data format is an implementation decision.
+### Out of Scope
+- Automatic commits on stage approval and external Jira/Confluence operations.

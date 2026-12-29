@@ -1,60 +1,64 @@
-﻿# Test Evidence
+# Test Evidence
 
 ## Purpose and Traceability
 
-This record captures Stage 7 verification for the approved browser-only Todo implementation. Scope is traced to the [approved requirements](requirements.md), [architecture](architecture.md), [design review](design-review.md), [implementation plan](impl-plan.md), and [code review](code-review.md). The executable suite is defined by [package.json](../package.json) and [tests/app.test.js](../tests/app.test.js); the reviewed implementation is in [src/](../src/).
+This record captures Stage 7 verification for the current uncommitted changes on `feature/agentic-todo-app`. Scope is traced to the [approved requirements](requirements.md), [implementation approval](checkpoints/implementation-approval.md), and [code review](code-review.md). The reviewed behavior includes retry guidance, stage-run logging, MCP HTTP retries, MCP identifier validation, and removal of the `workflow_state_set` mutation tool.
 
 ## Scope
 
-- Focused test scope: the only package test file, `tests/app.test.js`, covering name normalization, validation, task IDs/deletion, storage parsing/persistence/failures, safe rendering, DOM submission, and restore behavior.
-- HITL guard scope: `tests/test-hitl-pretool-hook.ps1`, covering fail-closed payload handling, approval parsing, draft PR creation, destructive publication, and mutating API variants.
-- Complete applicable automated suite: `npm test`, which runs `node --test tests/app.test.js` according to `package.json`.
-- Workflow status scope: read-only output from [`scripts/agent-status.ps1`](../scripts/agent-status.ps1), which reports current workflow stage and recorded approvals.
-- No source implementation files were changed for this verification record.
+- Focused suite: [`tests/test_mcp_http_retry.py`](../tests/test_mcp_http_retry.py), covering mocked HTTP retry policy and Jira/Confluence identifier validation.
+- Applicable local behavior checks: [`tests/test-stage-run-log.ps1`](../tests/test-stage-run-log.ps1) and [`tests/test-hitl-pretool-hook.ps1`](../tests/test-hitl-pretool-hook.ps1).
+- MCP syntax/import check: compile and import [`mcp/server.py`](../mcp/server.py) while disabling `dotenv.load_dotenv` so `.env` is not read.
+- Diff whitespace check: `git diff --check`.
+- No Jira or Confluence endpoint, external MCP integration, browser app suite, or live service was exercised. The unrelated `npm test` app suite was omitted to keep verification scoped to the requested changes.
 
 ## Environment
 
-- Operating system: Microsoft Windows NT 10.0.26300.0
-- Node.js: `v26.15.0`
-- npm: `11.21.3`
-- PowerShell: `5.1.26100.10248`
-- Working directory: repository root
-- Timestamps below are local time with `+05:30` offset, as emitted by `Get-Date -Format o`.
+- Branch: `feature/agentic-todo-app`.
+- Operating system: Microsoft Windows NT 10.0.26300.0.
+- Python: `3.15.2`.
+- PowerShell: `5.1.26100.10248`.
+- Working directory: repository root.
+- Test HTTP requests use `httpx.MockTransport`; the MCP import check replaces dotenv loading with a no-op.
 
 ## Execution Evidence
 
-| Command | Started | Finished | Exit status | Observed summary |
-|---|---|---|---:|---|
-| `node --test tests/app.test.js` | 2026-12-28T22:41:06.7108450+05:30 | 2026-12-28T22:41:07.5419806+05:30 | 0 | 8 tests; 8 passed; 0 failed, cancelled, skipped, or todo. |
-| `npm test` | 2026-12-28T22:41:33.8329821+05:30 | 2026-12-28T22:41:36.6999638+05:30 | 0 | Package script invoked `node --test tests/app.test.js`; 8 tests; 8 passed; 0 failed, cancelled, skipped, or todo. |
-| `$ErrorActionPreference = 'Stop'; & .\scripts\agent-status.ps1; exit $LASTEXITCODE` | 2026-12-28T22:43:14.4035381+05:30 | 2026-12-28T22:43:14.7613036+05:30 | 0 | Stage reported `verify: in-review`; prior stages approved; verify approval not recorded; PR pending and approval not recorded. |
-| Inline PowerShell documentation check (required sections, relative links, execution-table structure) | 2026-12-28T22:46:06.4173538+05:30 | 2026-12-28T22:46:06.6326957+05:30 | 0 | 9 required sections; 9 relative Markdown links checked; 0 broken; execution table structure valid. |
-| `& .\tests\test-hitl-pretool-hook.ps1` | 2026-12-29T10:54:17+05:30 | 2026-12-29T10:54:17+05:30 | 0 | 41 PASS lines; 0 failures. |
+| Command | Exit status | Observed summary |
+|---|---:|---|
+| `python -m unittest discover -s tests -p test_mcp_http_retry.py -v` | 0 | `Ran 13 tests in 0.087s`; `OK`. The tests use mocked HTTP transport. |
+| `& .\tests\test-stage-run-log.ps1` | 0 | 11 `PASS` assertions; no failure output. State changes were confined to a temporary fixture. |
+| `& .\tests\test-hitl-pretool-hook.ps1` | 0 | 41 `PASS` assertions; no failure output. Fixtures were temporary and local. |
+| `python -c "import sys; from pathlib import Path; import dotenv; dotenv.load_dotenv=lambda *a,**k: False; sys.path.insert(0, str(Path.cwd() / 'mcp')); source=Path('mcp/server.py').read_text(encoding='utf-8'); compile(source, 'mcp/server.py', 'exec'); import server; print('compile: PASS; import: PASS; dotenv loading disabled')"` | 0 | `compile: PASS; import: PASS; dotenv loading disabled`. |
+| `python -c "from pathlib import Path; import re; p=Path('docs/test-evidence.md'); s=p.read_text(encoding='utf-8'); h=['Purpose and Traceability','Scope','Environment','Execution Evidence','Results Summary','Failures and Remediation','Limitations','Documentation Quality and Links','Human Verification Checkpoint']; u=re.findall(r'\[[^\]]+\]\(([^)]+)\)',s); b=[x for x in u if not (p.parent/x.split('#')[0]).resolve().exists()]; r=[x for x in s.splitlines() if x.startswith(chr(124))]; assert all('## '+x in s for x in h) and not b and all(x.count(chr(124))==4 for x in r); print('9 sections; 7 links resolve; table valid')"` | 0 | 9 required sections; 7 relative links resolve; table rows structurally valid. |
+| `git diff --check` | 0 | No output; no tracked-diff whitespace errors reported. |
 
 ## Results Summary
 
-- Focused suite: **PASS** — 8/8 tests passed.
-- Complete applicable npm suite: **PASS** — 8/8 tests passed. `package.json` defines no other test script or suite, so the focused command and package suite cover the same test file.
-- HITL guard focused suite: **PASS** — 41/41 cases passed.
-- Workflow status check: **PASS** — script exited 0 and reported the verify checkpoint still `in-review` with no approval recorded. No workflow stage was advanced.
-- Evidence document quality/link check: **PASS** — 9 required sections present; 9 relative Markdown links checked; 0 broken; evidence table structure valid.
-- Overall execution failures: **0**.
+- Focused MCP retry and input validation suite: **PASS** — 13/13 tests.
+- Stage-run logger tests: **PASS** — 11/11 assertions.
+- HITL pretool hook tests: **PASS** — 41/41 assertions.
+- MCP server compile/import: **PASS** — completed with dotenv loading disabled.
+- Tracked diff whitespace check: **PASS** — exit status 0.
+- All applicable checks listed above exited successfully. No live external calls were made.
 
 ## Failures and Remediation
 
-- Failures observed in the commands above: none.
-- Remediation required: none.
+- Functional test failures: none.
+- A preliminary documentation check exited 1 because two PowerShell command paths were double-escaped in the draft. Those strings were corrected to the exact single-backslash commands; the final documentation validator exited 0 (9 required sections, 7 links resolve, table valid).
+- Remediation required: corrected the evidence document only; no implementation or approval artifacts were changed.
+- Omitted check: `npm test` / `tests/app.test.js` was not run because it is the unrelated Todo browser-app suite. No Jira, Confluence, external MCP, or live-service checks were run by design.
 
 ## Limitations
 
-- Automated tests run under Node.js with the suite's fake DOM/storage setup; this run did not perform a real-browser or visual/responsive UI check.
-- No live browser `localStorage`, cross-tab behavior, accessibility audit, or external Jira, Confluence, or GitHub operation was exercised.
-- No external result is asserted. No PR content or PR operation was created.
+- HTTP retry behavior was evaluated with mocked transports only; live Jira and Confluence behavior was not tested.
+- MCP server import was performed with dotenv loading disabled; no `.env` secrets were read.
+- `git diff --check` reports on tracked diffs; untracked files were reviewed but are not included by that Git command.
+- No application/browser suite or external integration test is claimed.
 
 ## Documentation Quality and Links
 
-This evidence document is checked for the required sections and valid relative repository links as part of its final review. The referenced source-of-truth artifacts are listed in Purpose and Traceability. Test counts and status are taken from this verification run, not inferred from prior review records.
+The final evidence document is checked for its required sections, Markdown table structure, and resolvable relative links. Commands and outcomes above are taken from the local command output for this verification run.
 
 ## Human Verification Checkpoint
 
-Verification evidence is captured for human review. The verify stage remains `in-review`; approval is not recorded. Stop here pending human verification approval.
+This document records test evidence only. It does not grant verification approval or change checkpoint/approval records.

@@ -1,8 +1,150 @@
 ﻿{
     "schemaVersion":  1,
     "workflow":  "agentic-sdlc",
-    "currentStage":  "pr",
-    "updatedAt":  "2026-12-29T05:43:33.4100704Z",
+    "currentStage":  "requirements",
+    "updatedAt":  "2026-12-29T08:01:46.8049282Z",
+    "stageRuns":  [
+                      {
+                          "runId":  "372ea41d-c08e-4214-b0fa-8b5ea13c67b7",
+                          "stage":  "implementation",
+                          "attempt":  1,
+                          "event":  "started",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-29T06:55:01.0610347Z"
+                      },
+                      {
+                          "runId":  "372ea41d-c08e-4214-b0fa-8b5ea13c67b7",
+                          "stage":  "implementation",
+                          "attempt":  1,
+                          "event":  "succeeded",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-29T06:56:42.6116225Z"
+                      },
+                      {
+                          "runId":  "fd409a17-1914-4837-b737-cbd40af0d2e6",
+                          "stage":  "review",
+                          "attempt":  1,
+                          "event":  "started",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-29T07:04:42.8888017Z"
+                      },
+                      {
+                          "runId":  "fd409a17-1914-4837-b737-cbd40af0d2e6",
+                          "stage":  "review",
+                          "attempt":  1,
+                          "event":  "failed",
+                          "transient":  false,
+                          "errorType":  "CodeReviewFindings",
+                          "error":  "Review identified approval bypass, non-atomic state writes, incomplete credential redaction, unvalidated IDs, and missing retry boundary tests.",
+                          "timestamp":  "2026-12-29T07:04:42.9458743Z"
+                      },
+                      {
+                          "runId":  "2a278d5d-0ec4-4764-8dc0-c88a16aa9d69",
+                          "stage":  "implementation",
+                          "attempt":  1,
+                          "event":  "started",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-29T07:06:29.6756651Z"
+                      },
+                      {
+                          "runId":  "2a278d5d-0ec4-4764-8dc0-c88a16aa9d69",
+                          "stage":  "implementation",
+                          "attempt":  1,
+                          "event":  "succeeded",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-29T07:09:06.4107184Z"
+                      },
+                      {
+                          "runId":  "f043cc2d-0507-4988-9c0a-ffa89b58ad10",
+                          "stage":  "review",
+                          "attempt":  1,
+                          "event":  "started",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-29T07:11:14.6207716Z"
+                      },
+                      {
+                          "runId":  "f043cc2d-0507-4988-9c0a-ffa89b58ad10",
+                          "stage":  "review",
+                          "attempt":  1,
+                          "event":  "succeeded",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-29T07:11:14.6711219Z"
+                      },
+                      {
+                          "runId":  "68589101-8f4d-4f40-b933-834a2f27221e",
+                          "stage":  "verify",
+                          "attempt":  1,
+                          "event":  "started",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-29T07:19:33.6640757Z"
+                      },
+                      {
+                          "runId":  "68589101-8f4d-4f40-b933-834a2f27221e",
+                          "stage":  "verify",
+                          "attempt":  1,
+                          "event":  "succeeded",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-29T07:34:39.4559332Z"
+                      },
+                      {
+                          "runId":  "e546d6fa-d3a6-48b9-9aa8-96f77600936d",
+                          "stage":  "requirements",
+                          "attempt":  1,
+                          "event":  "started",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-29T07:46:07.8763145Z"
+                      },
+                      {
+                          "runId":  "e546d6fa-d3a6-48b9-9aa8-96f77600936d",
+                          "stage":  "requirements",
+                          "attempt":  1,
+                          "event":  "succeeded",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-29T07:49:28.4441645Z"
+                      },
+                      {
+                          "runId":  "ef92d29e-df02-4cd5-a602-b3fea57d797f",
+                          "stage":  "requirements",
+                          "attempt":  1,
+                          "event":  "started",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-29T07:56:50.7816267Z"
+                      },
+                      {
+                          "runId":  "ef92d29e-df02-4cd5-a602-b3fea57d797f",
+                          "stage":  "requirements",
+                          "attempt":  1,
+                          "event":  "succeeded",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-29T08:00:19.0583686Z"
+                      }
+                  ],
     "stages":  {
                    "requirements":  {
                                         "status":  "approved",
@@ -10,37 +152,37 @@
                                         "approval":  "docs/checkpoints/requirements-approval.md"
                                     },
                    "architecture":  {
-                                        "status":  "approved",
+                                        "status":  "pending",
                                         "artifact":  "docs/architecture.md",
                                         "approval":  "docs/checkpoints/architecture-approval.md"
                                     },
                    "design-review":  {
-                                         "status":  "approved",
+                                         "status":  "pending",
                                          "artifact":  "docs/design-review.md",
                                          "approval":  "docs/checkpoints/design-review-approval.md"
                                      },
                    "planning":  {
-                                    "status":  "approved",
+                                    "status":  "pending",
                                     "artifact":  "docs/impl-plan.md",
                                     "approval":  "docs/checkpoints/planning-approval.md"
                                 },
                    "implementation":  {
-                                          "status":  "approved",
-                                          "artifact":  "scripts/hitl-pretool-hook.ps1",
+                                          "status":  "pending",
+                                          "artifact":  "scripts/record-stage-run.ps1",
                                           "approval":  "docs/checkpoints/implementation-approval.md"
                                       },
                    "review":  {
-                                  "status":  "approved",
+                                  "status":  "pending",
                                   "artifact":  "docs/code-review.md",
                                   "approval":  "docs/checkpoints/review-approval.md"
                               },
                    "verify":  {
-                                  "status":  "approved",
+                                  "status":  "pending",
                                   "artifact":  "docs/test-evidence.md",
                                   "approval":  "docs/checkpoints/verify-approval.md"
                               },
                    "pr":  {
-                              "status":  "in-review",
+                              "status":  "pending",
                               "artifact":  "docs/pr-description.md",
                               "approval":  "docs/checkpoints/pr-approval.md"
                           }
