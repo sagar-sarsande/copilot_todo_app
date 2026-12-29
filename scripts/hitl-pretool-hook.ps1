@@ -60,7 +60,7 @@ if (Test-Path -LiteralPath $prApprovalPath) {
 $branchPublicationPattern = '(?i)(?:^|[\s""''])git(?:\.exe)?\s+push\b'
 $isBranchPublication = $toolArgs -match $branchPublicationPattern
 $isRiskyBranchPublication = $isBranchPublication -and (
-  $toolArgs -match '(?i)(--force(?:-with-lease)?|(?:^|[\s""''])-f\w*(?:[\s""'']|$)|--delete|--mirror|--all|--tags|(?:^|[\s""''])\+[^\s""'']+|(?:^|[\s""'']):[^\s""'']+)'
+  $toolArgs -match '(?i)(--force(?:-with-lease)?|(?:^|[\s""''])-f(?:[\s""'']|$)|--delete|--mirror|--all|--tags|(?:^|[\s])\+[^\s""'']+|(?:^|[\s]):[^\s""'']+)'
 )
 $isPrCreate = $toolArgs -match 'gh\s+pr\s+create'
 $hasStandaloneDraftFlag = $toolArgs -match '(?i)(?:^|[\s""''])--draft(?:[\s""'']|$)'

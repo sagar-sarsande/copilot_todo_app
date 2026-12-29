@@ -103,6 +103,23 @@ function Assert-RawPayloadDenied {
   Write-Output "PASS $Name"
 }
 
+function Assert-RawPayloadDecision {
+  param(
+    [string]$Name,
+    [string]$HookPath,
+    [string]$Payload,
+    [bool]$ShouldDeny
+  )
+
+  $result = Invoke-Hook -HookPath $HookPath -RawPayload $Payload
+  $denied = $null -ne $result.PSObject.Properties['permissionDecision'] -and
+    $result.permissionDecision -eq 'deny'
+  if ($denied -ne $ShouldDeny) {
+    throw "Test '$Name' failed. Expected denied=$ShouldDeny; got: $($result | ConvertTo-Json -Compress)"
+  }
+  Write-Output "PASS $Name"
+}
+
 try {
   New-Item -ItemType Directory -Path $testRoot -Force | Out-Null
   $approvedHook = New-HookFixture -Root $approvedRoot -Approved $true
@@ -223,6 +240,7 @@ try {
   Assert-RawPayloadDenied 'numeric arguments denied' $approvedHook '{"toolName":"powershell","toolArgs":42}'
   Assert-RawPayloadDenied 'empty object arguments denied' $approvedHook '{"toolName":"powershell","toolArgs":{}}'
   Assert-RawPayloadDenied 'empty array arguments denied' $approvedHook '{"toolName":"powershell","toolArgs":[]}'
+  Assert-RawPayloadDecision 'object-shaped branch publication allowed' $approvedHook '{"toolName":"powershell","toolArgs":{"command":"git push origin feature/test","description":"Push feature branch"}}' $false
 } finally {
   if (Test-Path -LiteralPath $testRoot) {
     Remove-Item -LiteralPath $testRoot -Recurse -Force

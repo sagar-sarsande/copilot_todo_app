@@ -113,6 +113,6 @@ The implementation agent should address the remaining type-validation, exact dra
 
 ### Final test confirmation
 
-`& .\tests\test-hitl-pretool-hook.ps1` completed with 39 PASS lines and 0 failures.
+`& .\tests\test-hitl-pretool-hook.ps1` completed with 40 PASS lines and 0 failures.
 
 The remaining disposition is satisfied. The implementation may proceed to final workflow-state alignment and PR publication.
