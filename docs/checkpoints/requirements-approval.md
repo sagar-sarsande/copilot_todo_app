@@ -18,3 +18,10 @@
 - Timestamp: 2026-12-29T08:01:15.0525686Z
 - Decision: Revised requirements accepted with file-based story intake and stage-scoped commit confirmation.
 - Conditions: Ask separately before committing this stage's related files.
+
+# Approval: requirements
+- Status: approved
+- Human: SagarSarsande
+- Timestamp: 2026-12-29T08:30:51.4985580Z
+- Decision: Jira-based due-date requirements accepted with the clarified input-source and date behaviors.
+- Conditions: Ask separately before committing this stage's related files.
