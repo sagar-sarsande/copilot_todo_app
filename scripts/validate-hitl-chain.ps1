@@ -9,7 +9,7 @@ foreach ($stage in $stages) {
   $path = Join-Path $checkpointDir "$stage-approval.md"
   if (Test-Path -LiteralPath $path) {
     $text = Get-Content -LiteralPath $path -Raw
-    if ($text -notmatch '^- Status: approved$') {
+    if ($text -notmatch '(?m)^- Status:\s*approved\s*\r?$') {
       $errors += ($stage + ': approval is not approved')
     }
   } else {

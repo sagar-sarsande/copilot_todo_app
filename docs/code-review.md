@@ -96,3 +96,23 @@ The focused script completed successfully: 19 PASS lines, 0 failures. This pass 
 ### Remaining disposition
 
 The implementation agent should address the remaining type-validation, exact draft-only, short-force boundary, and mutating-API variant findings and expand the suite. Stage 6 Review must run this focused suite again after implementation updates. No stage advancement or approval/workflow-state change is permitted in the meantime.
+
+## Addendum - HITL Pretool Hook Final Re-Review (2026-12-29)
+
+### Final outcome
+
+**Approved.** The implementation now includes fail-closed argument validation, exact draft-only checkpoint and switch checks, short-force and destructive-refspec detection, and expanded mutating-API detection. The focused hook suite passes all 39 cases.
+
+| Severity | Area | Evidence | Disposition |
+|---|---|---|---|
+| Resolved | Payload validation | Missing, malformed, empty, null, numeric, and collection payload variants are denied in `tests/test-hitl-pretool-hook.ps1`. | Approved |
+| Resolved | PR checkpoint validation | The hook requires the exact PR heading, approved status, nonblank human, draft decision, and draft-only conditions. | Approved |
+| Resolved | Draft switch validation | Standalone `--draft` is allowed; `--draft=false`, `--drafts`, conflicts, and non-draft creation are denied. | Approved |
+| Resolved | Destructive publication | Short and long force, force refspec, delete refspec, delete, mirror, all, and tags variants are denied. | Approved |
+| Resolved | Mutating API variants | Compact, long, case-insensitive, REST, and curl mutating variants are denied. | Approved |
+
+### Final test confirmation
+
+`& .\tests\test-hitl-pretool-hook.ps1` completed with 39 PASS lines and 0 failures.
+
+The remaining disposition is satisfied. The implementation may proceed to final workflow-state alignment and PR publication.
