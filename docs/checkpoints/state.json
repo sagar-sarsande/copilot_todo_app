@@ -2,7 +2,7 @@
     "schemaVersion":  1,
     "workflow":  "agentic-sdlc",
     "currentStage":  "pr",
-    "updatedAt":  "2026-12-28T17:23:47.0691779Z",
+    "updatedAt":  "2026-12-29T05:21:55.8086095Z",
     "stages":  {
                    "requirements":  {
                                         "status":  "approved",
@@ -26,13 +26,13 @@
                                 },
                    "implementation":  {
                                           "status":  "approved",
-                                          "artifact":  null,
+                                          "artifact":  "scripts/hitl-pretool-hook.ps1",
                                           "approval":  "C:\\Users\\SagarSarsande\\Desktop\\Capston_Projects\\copilot_captton_projects\\scripts\\..\\docs\\checkpoints\\implementation-approval.md"
                                       },
                    "review":  {
                                   "status":  "approved",
                                   "artifact":  "docs/code-review.md",
-                                  "approval":  "C:\\Users\\SagarSarsande\\Desktop\\Capston_Projects\\copilot_captton_projects\\scripts\\..\\docs\\checkpoints\\review-approval.md"
+                                  "approval":  "docs/checkpoints/review-approval.md"
                               },
                    "verify":  {
                                   "status":  "approved",
@@ -42,7 +42,7 @@
                    "pr":  {
                               "status":  "approved",
                               "artifact":  "docs/pr-description.md",
-                              "approval":  "C:\\Users\\SagarSarsande\\Desktop\\Capston_Projects\\copilot_captton_projects\\scripts\\..\\docs\\checkpoints\\pr-approval.md"
+                              "approval":  "docs/checkpoints/pr-approval.md"
                           }
                }
 }

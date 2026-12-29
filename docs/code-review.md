@@ -53,3 +53,46 @@ The DOM/controller fake-DOM suite therefore confirms 8/8 pass coverage, includin
 
 ## Final Assessment
 The implementation fixes satisfy the reviewed requirements and approved architecture. The final outcome is **approved**.
+
+## Addendum — HITL Pretool Hook Focused Review (2026-12-28)
+
+### Final outcome
+
+**Changes requested.** The hook suite passes 9/9 cases, but the reviewed implementation does not yet satisfy fail-safe behavior and destructive-publication edge coverage. This addendum supersedes the earlier final-review outcome only for the latest `scripts/hitl-pretool-hook.ps1` and `tests/test-hitl-pretool-hook.ps1` changes. No implementation, approval, or workflow-state changes were made.
+
+| Severity | File / Line | Evidence | Recommendation |
+|---|---|---|---|
+| High | `scripts/hitl-pretool-hook.ps1:5-13,18` | Empty or malformed stdin and payloads with no recognized argument fields return `{}`, so an unknown or malformed tool invocation is allowed instead of denied. | Fail closed: emit a deny decision for empty/malformed payloads or when tool arguments cannot be identified; reserve `{}` only for a clearly non-actionable payload that the host contract permits. |
+| Medium | `scripts/hitl-pretool-hook.ps1:22-28` | Approval parsing requires only an approved status line and the text `Draft PR approved` anywhere in the checkpoint; it does not validate `# Approval: pr`, a nonblank Human, or that the decision is the PR decision. | Require the exact PR heading, approved status, nonblank Human, and a clear draft-only decision/conditions record before enabling publication or draft PR creation. |
+| Medium | `scripts/hitl-pretool-hook.ps1:31-35` | Publication detection misses variants such as `git.exe push`, force refspec syntax like `git push origin +main`, and deletion refspec syntax like `git push origin :main`. | Detect Git executable variants and deny force/deletion refspecs, force/short options, deletes, mirror/all/tags, and any other destructive publication form. |
+| Medium | `tests/test-hitl-pretool-hook.ps1:37-107` | Coverage includes normal/force/unapproved publication, draft/non-draft PR, ready, merge, and mutating API, but not malformed or empty payloads, missing approval fields, `+refspec`, `:refspec`, `git.exe`, or approval parsing edge cases. | Add explicit deny tests for malformed/missing payload and fields plus the destructive variants above, and verify approved and unapproved checkpoint parsing cases. |
+
+### Test confirmation
+
+`& .\tests\test-hitl-pretool-hook.ps1` completed successfully with 9 PASS lines: approved branch publication, force/unapproved publication, approved/unapproved draft creation, non-draft PR, ready, merge, and mutating API. The suite is currently insufficient for fail-safe malformed-input and destructive-refspec coverage.
+
+### Required disposition
+
+The implementation agent must address the findings and add the requested tests, then Stage 6 Review must run this focused suite again. Until that follow-up review is complete: no workflow stage advancement, approval change, implementation edit by the reviewer, or PR state change should occur.
+
+## Addendum - HITL Pretool Hook Re-Review (2026-12-28)
+
+### Re-review outcome
+
+**Changes requested.** The focused suite now passes 19/19 tests, including the previously missing empty, malformed, and missing-payload cases and the standard and `git.exe` branch publication cases. Fail-closed payload handling and the core checkpoint checks have improved. No implementation, stage-state, approval, or other workflow file was changed during this re-review.
+
+| Severity | File / Line | Evidence | Recommendation |
+|---|---|---|---|
+| High | `scripts/hitl-pretool-hook.ps1:52-57` | `--draft` is accepted as a substring, so `--draft=false`, `--draft=0`, or `--drafts` may be treated as draft creation. | Require an actual draft-only switch (`--draft` as a standalone argument) and deny draft-negating or conflicting forms. Also deny non-draft PR creation unless a valid standalone draft switch is present. |
+| Medium | `scripts/hitl-pretool-hook.ps1:38-41,50` | The Conditions expression uses independent `draft`/`only` lookaheads, so unrelated text containing both words can pass; a trailing short force flag can fall outside the short-option match when it is final JSON argument text. | Require exact draft-only Decision and Conditions values and detect trailing/standalone `-f` plus `force-with-lease` forms with argument-boundary-safe regex. |
+| Medium | `scripts/hitl-pretool-hook.ps1:17-30` | `toolName` is truthy rather than explicitly string/blank validated, and `toolArgs` values of types other than empty string/object/array are converted without type validation. | Fail closed for non-string tool names and unsupported or malformed tool argument types; permit only a clearly valid string/object/array argument shape. |
+| Medium | `scripts/hitl-pretool-hook.ps1:74-86` | Mutating API detection handles only `-X POST/PUT/PATCH/DELETE` and exact-case `Invoke-*` method spellings. It misses `--method`, lowercase method values, compact `-XPOST`, and API variants. | Detect `-X` and `--method`, case-insensitively, including compact or lowercase mutating methods, and keep ready/merge and mutating API checks fail-closed. |
+| Medium | `tests/test-hitl-pretool-hook.ps1:142-161` | The suite covers --force, +refspec, :refspec, wrong heading, and blank human, but not `-f` at boundaries, `--delete`, `--mirror`, `--all`, `--tags`, wrong Status/Decision/Conditions, `--draft=false`/`--drafts`, alternate mutating API forms, or non-string/empty collection argument shapes. | Add explicit allow/deny tests for every destructive flag/refspec, strict checkpoint-field variants, draft-switch negation, mutating API alternatives, and malformed payload field types. |
+
+### Test confirmation
+
+The focused script completed successfully: 19 PASS lines, 0 failures. This pass confirms the implemented cases for empty/malformed/missing payload fields, strict existing heading/status/human/decision fixtures in the suite, standard and executable branch publication, destructive publication examples, draft/non-draft PR behavior, ready/merge denial, and mutating API denial.
+
+### Remaining disposition
+
+The implementation agent should address the remaining type-validation, exact draft-only, short-force boundary, and mutating-API variant findings and expand the suite. Stage 6 Review must run this focused suite again after implementation updates. No stage advancement or approval/workflow-state change is permitted in the meantime.
