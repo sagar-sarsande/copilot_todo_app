@@ -1,31 +1,41 @@
-Refere JIRA story for the requirement
-JIRA key = "EPMCDMETST-84151"
-
 ---
 
 # Requirements
 
-## Source Traceability
+## Active Source Traceability
+- Jira key: `EPMCDMETST-84156` (selected in `input/user-story.md`)
+- Jira issue ID: `14772902` (returned issue ID)
+- Summary: Implement Core Features for the Simple TODO Application
+- Status: Resolved
+
+## Functional Requirements: Simple TODO Baseline
+1. A user can add a task using the Add Task button or by pressing Enter.
+2. A successful task addition appends the task at the bottom of the flat task list and clears the input.
+3. Empty or whitespace-only task input is rejected and does not add a task.
+4. Surrounding whitespace is trimmed from a nonblank task name before it is added.
+5. A user can delete the selected task.
+6. Tasks are displayed in a flat, unstyled list with standard buttons.
+
+## Acceptance Criteria: Simple TODO Baseline
+- [ ] A nonblank task can be added using Add Task or Enter.
+- [ ] A successfully added task appears at the bottom of the flat list and the input is cleared.
+- [ ] Empty or whitespace-only input does not add a task.
+- [ ] Surrounding whitespace is removed from a nonblank task name before display.
+- [ ] Deleting a task removes the selected task.
+- [ ] The task list is flat and unstyled, and its actions use standard buttons.
+
+## Out of Scope: Current Cycle
+- Due dates (deferred/superseded by the current baseline).
+- Task completion and editing existing tasks.
+- `localStorage` or backend persistence.
+- Advanced styling and responsive enhancements.
+
+## Superseded / Deferred Source Traceability
 - Jira key: `EPMCDMETST-84151`
-- Jira issue ID: `14772797` (returned issue ID)
+- Jira issue ID: `14772797`
 - Summary: Add Due Date to a Task
 - Status: Resolved
-- Source content: users can create a task with date `2026-01-15` and see that date, or create one without a date and see no due date. User clarifications below are included.
-
-## Functional Requirements: Task Due Date
-1. A task may be created with or without a due date.
-2. A due date is a date-only value in `YYYY-MM-DD` format, with no time zone.
-3. When a task is created with a due date, the date is shown; when created without one, no due date is shown.
-4. A user can change or clear a task's due date after creation.
-5. Existing saved tasks without due dates remain valid.
-
-## Acceptance Criteria: Task Due Date
-- [ ] Creating a task with due date `2026-01-15` displays `2026-01-15`.
-- [ ] Creating a task without a due date displays no due date.
-- [ ] Due dates use date-only `YYYY-MM-DD` values and have no time zone.
-- [ ] A user can change a due date after task creation.
-- [ ] A user can clear a due date after task creation.
-- [ ] Existing saved tasks that have no due date remain valid.
+- This earlier ticket is superseded/deferred for the current cycle by `EPMCDMETST-84156`; its due-date requirements are not active scope.
 
 ## Requirements-Stage Source Intake
 ### Functional Requirements

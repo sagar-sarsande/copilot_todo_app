@@ -25,3 +25,17 @@
 - Timestamp: 2026-12-29T08:30:51.4985580Z
 - Decision: Jira-based due-date requirements accepted with the clarified input-source and date behaviors.
 - Conditions: Ask separately before committing this stage's related files.
+
+# Approval: requirements
+- Status: changes-requested
+- Human: SagarSarsande
+- Timestamp: 2026-12-29T09:06:06.4037980Z
+- Decision: Start a fresh requirements cycle from Jira issue EPMCDMETST-84156 as the new baseline; defer the prior due-date requirements.
+- Conditions: Ask whether existing persistence behavior should be removed or only excluded before implementation.
+
+# Approval: requirements
+- Status: approved
+- Human: SagarSarsande
+- Timestamp: 2026-12-29T09:12:13.3022049Z
+- Decision: Simple TODO baseline requirements accepted from Jira EPMCDMETST-84156 with task-name trimming.
+- Conditions: Ask separately before committing this stage's related files.
