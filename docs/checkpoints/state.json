@@ -1,8 +1,8 @@
-{
+﻿{
     "schemaVersion":  1,
     "workflow":  "agentic-sdlc",
     "currentStage":  "pr",
-    "updatedAt":  "2026-12-30T06:35:28.8626552Z",
+    "updatedAt":  "2026-12-30T06:39:23.9429411Z",
     "stageRuns":  [
                       {
                           "runId":  "372ea41d-c08e-4214-b0fa-8b5ea13c67b7",
@@ -462,7 +462,7 @@
                                   "approval":  "docs/checkpoints/verify-approval.md"
                               },
                    "pr":  {
-                              "status":  "in-review",
+                              "status":  "approved",
                               "artifact":  "docs/pr-description.md",
                               "approval":  "docs/checkpoints/pr-approval.md"
                           }

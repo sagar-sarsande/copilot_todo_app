@@ -2,6 +2,12 @@
 
 This draft PR updates the root README into a comprehensive newcomer guide for both the Todo application and the Agentic SDLC framework. It also preserves the repository workflow documentation, approval checkpoints, review findings, implementation plan, and verification evidence.
 
+## Draft PR
+
+- PR: https://github.com/sagar-sarsande/copilot_todo_app/pull/1
+- Mode: draft
+- Status: not ready for review
+
 ## Changes Made
 
 - Added framework/application orientation and a repository folder responsibility map.
