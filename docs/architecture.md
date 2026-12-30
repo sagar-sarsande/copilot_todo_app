@@ -2,197 +2,380 @@
 
 ## Summary
 
-This architecture covers the browser-only Todo application and the repository's requirements and approval workflows. The Todo implementation remains a static HTML/CSS/vanilla-JavaScript application with browser `localStorage` and has no backend or network integration. Separately, the repository workflow may retrieve requirements through read-only Jira/Confluence MCP source retrieval; this architecture stage performs no external fetch or write.
+This document defines the documentation architecture for the approved root README change. It is an architecture proposal, not a description of work already implemented for the README. The target README is a comprehensive, repository-grounded newcomer guide covering both the static Todo application and the Agentic SDLC repository. It must distinguish verified implementation evidence from approved targets, proposed work, deferred features, pending checkpoints, and unresolved decisions.
 
-Traceability: approved requirements in `docs/requirements.md` for Jira key `EPMCDMETST-84151` (Jira issue ID `14772797`, returned issue ID). The source Jira content was returned as `14772797` and requires no Jira or Confluence write or fetch for this architecture stage.
+The architecture applies only to README documentation. It does not authorize README editing, source changes, test changes, external writes, checkpoint updates, commits, or later workflow stages. Human architecture approval is required before this proposal proceeds.
 
-## Mermaid Diagram
+This proposal uses repository evidence only. It adds no ticket key, external operation result, credential, private URL, or assumed integration outcome.
+
+## Purpose and Audiences
+
+### Purpose
+
+The README shall:
+
+- introduce the repository's two related parts: a minimal static Todo browser app and an Agentic SDLC workflow;
+- orient a newcomer to setup, repository structure, current behavior, workflow, validation, and status;
+- explain implemented behavior separately from approved targets or deferred/proposed work;
+- provide actionable commands and links that exist in the repository;
+- expose unresolved decisions and remaining work without presenting them as implemented.
+
+### Audiences
+
+| Audience | README need | Evidence emphasis |
+|---|---|---|
+| New contributor | How to set up locally, understand the app, run tests, and locate source/docs | `package.json`, `src/`, `tests/`, `docs/SETUP.md`, scripts |
+| Workflow participant | How stages, agents, approvals, checkpoints, and draft PR governance work | `AGENTS.md`, `docs/WORKFLOW.md`, `.github/`, `docs/checkpoints/` |
+| Reviewer | How to verify claims, identify status, and distinguish current source from proposals | Traceability links, status labels, validation commands |
+| Integration operator | What MCP servers and environment variables are used, and what writes require approval | `mcp.json`, `mcp/README.md`, `.env.example`, integration policy |
+
+## Architecture Diagram
 
 ```mermaid
 flowchart TD
-    User[Human User] --> TodoUI[Todo HTML and CSS UI]
-    TodoUI --> TodoController[Todo JavaScript Controller]
-    TodoController --> TodoState[In-memory Task State]
-    TodoController --> StorageAdapter[localStorage Adapter]
-    StorageAdapter --> BrowserStorage[(Browser localStorage<br/>copilotTodo.tasks.v1)]
+    Repo[Repository evidence] --> Source[Approved requirements and source files]
+    Repo --> App[Todo implementation and tests]
+    Repo --> Workflow[Workflow agents, scripts, state, checkpoints]
+    Repo --> MCP[MCP configuration and integration docs]
 
-    SourceFile[input/user-story.md] --> Intake[Requirements Source Intake]
-    Intake -->|jira| JiraReader[Jira MCP issue reader]
-    Intake -->|confluence| ConfluenceResolver[Title-to-ID Resolver - open decision]
-    ConfluenceResolver --> ConfluenceReader[Confluence MCP page-ID reader]
-    Intake -->|text| TextStory[Plain-text source]
-    JiraReader --> RelatedRequirements[Related Requirement Review]
-    ConfluenceReader --> RelatedRequirements
-    TextStory --> RelatedRequirements
-    RelatedRequirements --> Clarifier[Ask 2-3 story-specific questions]
-    Clarifier --> RequirementsDoc[docs/requirements.md]
-    RequirementsDoc --> ArchitectureDoc[docs/architecture.md]
+    Source --> Extract[README evidence classifier]
+    App --> Extract
+    Workflow --> Extract
+    MCP --> Extract
 
-    ArchitectureDoc --> HILT[Human Stage Approval]
-    HILT -->|approved| CommitPrompt[Separate Commit Confirmation]
-    HILT -->|not approved| Pause[Pause workflow]
-    CommitPrompt -->|confirmed| StageScope[Stage-scoped file and hunk plan]
-    CommitPrompt -->|declined| Pause
-    StageScope --> SecretCheck[Exclude secrets and unrelated hunks]
-    SecretCheck --> OneCommit[One commit for approved stage]
+    Extract --> Status{Status model}
+    Status --> Implemented[Implemented]
+    Status --> Proposed[Approved proposal or target]
+    Status --> Deferred[Deferred or out of scope]
+    Status --> Pending[Pending or blocked state]
+    Status --> Unresolved[Unresolved decision]
+
+    Extract --> Sections[README section architecture]
+    Sections --> Intro[Project orientation]
+    Sections --> AppSec[Application structure and behavior]
+    Sections --> WorkflowSec[Eight-stage workflow and approvals]
+    Sections --> SetupSec[Setup and validation]
+    Sections --> EvidenceSec[Repository map and traceability]
+    Sections --> ErrorSec[Application, MCP, and workflow errors]
+
+    Intro --> README[Root README.md]
+    AppSec --> README
+    WorkflowSec --> README
+    SetupSec --> README
+    EvidenceSec --> README
+    ErrorSec --> README
+
+    README --> Review{Human documentation review}
+    Review -->|Requested changes| README
+    Review -->|Architecture approval| FutureStage[Later README implementation stage]
+    FutureStage --> SeparateCommit[Separate implementation and commit gates]
 
     classDef open fill:#fff3cd,stroke:#856404;
-    class ConfluenceResolver open;
+    class FutureStage,SeparateCommit open;
 ```
 
-## Components
+## Component Responsibilities
 
-| Component | Responsibility | Inputs | Outputs |
-|---|---|---|---|
-| Todo UI | Collect task name and optional due date; edit or clear due dates; display date-only values | User submit/edit/clear events | DOM events and rendered task list |
-| Todo controller | Validate task names and due-date format, maintain in-memory state, and coordinate create/edit/clear operations | UI events and stored tasks | Updated task state and render requests |
-| In-memory task state | Hold the active task collection for the current page session | Create/edit/clear/delete operations | Task objects for rendering and persistence |
-| localStorage adapter | Load, normalize, and persist task JSON safely | Browser storage reads/writes | Task array or safe empty fallback |
-| Requirements source intake | Read exactly one selected source type from `input/user-story.md` and stop on missing/empty input | Jira key, Confluence title, or plain text | One read-only source object; no chat fallback |
-| Jira reader | Read a Jira issue by key through the existing MCP read-only tool | Jira issue key | Returned issue content and returned issue ID for traceability |
-| Confluence title resolver | Resolve an exact Confluence title to a page ID when title-based intake is selected | Confluence page title | Candidate page ID or explicit ambiguity/no-match result |
-| Confluence reader | Read a page through the existing MCP page-ID-only reader | Resolved page ID | Read-only page content |
-| Requirements merge controller | Ask 2-3 story-specific questions, revise only source-related requirements, and surface conflicts | Retrieved source and existing requirements | Updated requirements plus unresolved conflict prompts |
-| Architecture approval checkpoint | Record human stage approval without implying commit consent | Human approval decision | Approved/rejected/changes-requested state in checkpoint file |
-| Commit confirmation controller | Request separate explicit confirmation after stage approval and build a stage-only commit scope | Approved stage and changed files/hunks | One eligible commit or a paused workflow |
+| Component | Responsibility | Evidence and boundaries |
+|---|---|---|
+| README introduction | Identify the static Todo app and the Agentic SDLC repository accurately; summarize audiences and navigation | [README.md](../README.md), [requirements](requirements.md) |
+| Application status section | Explain implemented Todo behavior and browser structure without overstating runtime features | [src/index.html](../src/index.html), [src/app.js](../src/app.js), [src/styles.css](../src/styles.css), [tests/app.test.js](../tests/app.test.js) |
+| Workflow section | Explain the eight stages, stage artifacts, agent roles, approval gates, commit separation, and draft-only PR rule | [AGENTS.md](../AGENTS.md), [docs/WORKFLOW.md](WORKFLOW.md), [scripts/](../scripts/) |
+| Repository map | Map root files and folders to their responsibilities and provide working relative links | Repository root and the linked evidence files |
+| Status section | Separate implemented, proposed, deferred, pending, and unresolved items using live checkpoint guidance | [docs/checkpoints/state.json](checkpoints/state.json), [docs/checkpoints/README.md](checkpoints/README.md), [scripts/agent-status.ps1](../scripts/agent-status.ps1) |
+| Setup and validation section | Document prerequisites, local environment setup, secret handling, tests, MCP/configuration checks, and HITL validation | [package.json](../package.json), [.env.example](../.env.example), [mcp.json](../mcp.json), [docs/SETUP.md](SETUP.md) |
+| Error-handling section | Document Todo input/storage errors, MCP request/retry errors, and workflow stage-run/approval failures | [src/app.js](../src/app.js), [tests/app.test.js](../tests/app.test.js), [AGENTS.md](../AGENTS.md), [mcp/README.md](../mcp/README.md) |
+| Traceability section | Connect README claims to repository evidence and requirement IDs/acceptance criteria where applicable | [docs/requirements.md](requirements.md), source files, tests, and checkpoint evidence |
 
-## Technology Choices
+## Technology Choices and Rationale
 
-- **HTML5/CSS**: semantic, accessible controls and basic styling match the static application requirement; no framework dependency is needed.
-- **Vanilla JavaScript**: preserves the current architecture and provides straightforward task-state, due-date, and persistence logic.
-- **Browser `localStorage`**: reload persistence is local and requires no backend or account service. The existing key `copilotTodo.tasks.v1` remains the compatibility boundary.
-- **JSON task objects**: keep `id` and `name`, add optional `dueDate` only when selected, and omit it or use `null` for no date.
-- **MCP read-only tools**: use `jira_get_issue` for Jira keys and `confluence_get_page` for page IDs. No MCP create/write tool is used.
-- **Mermaid**: documents component and data-flow boundaries in repository-native Markdown.
+- **Root Markdown with relative repository links:** Markdown is the repository's existing documentation format and keeps evidence navigable without introducing a documentation toolchain.
+- **Mermaid for workflow/application relationships:** The repository already uses Mermaid in `README.md`, `docs/WORKFLOW.md`, and architecture artifacts. Mermaid is sufficient for visual structure and does not require a rendering dependency.
+- **Tables and concise headings:** Tables support side-by-side status and repository maps; headings and lists keep the newcomer guide scannable.
+- **Repository evidence as the source of truth:** Claims should cite or link existing files. No new runtime documentation framework or external content service is required.
+- **Vanilla application description:** The README must describe `src/index.html`, `src/styles.css`, and `src/app.js` as semantic HTML, CSS, and vanilla JavaScript. It must not imply React, a frontend framework, or a backend Todo service exists.
+- **Local FastMCP description:** The README must describe `mcp/server.py` as a Python FastMCP integration server and distinguish it from the browser Todo runtime.
+- **Status snapshots, not timeless claims:** `docs/checkpoints/state.json` is an inspectable snapshot. The README should direct readers to `scripts/agent-status.ps1` and checkpoint files for current status.
 
-### Date representation
+## Content-Flow and Section Structure
 
-A due date is a date-only string matching `^\d{4}-\d{2}-\d{2}$.` The UI stores and renders the text directly; it does not construct `Date` objects, apply timezone conversion, or use locale formatting. Invalid values are rejected by validation rather than normalized. This is satisfied for examples such as `2026-01-15`.
+The README should follow this information flow:
+
+1. **Title and purpose:** state that this repository contains a static Todo app and an Agentic SDLC workflow.
+2. **Implemented application summary:** add, trim, reject blank, delete, restore/save localStorage, and persist-failure fallback as implemented behavior.
+3. **Repository architecture:** briefly explain static HTML/CSS/vanilla JavaScript and the separate local Python MCP integration server.
+4. **Repository status model:** explain implemented, proposed/target, deferred/out of scope, pending/blocked, and unresolved labels.
+5. **Repository map:** list `src/`, `tests/`, `mcp/`, `scripts/`, `docs/`, `docs/checkpoints/`, `docs/templates/`, `.github/`, `mcp.json`, `package.json`, and `AGENTS.md`.
+6. **Application behavior and structure:** link HTML, JavaScript, CSS, and tests; document observed accessibility features without claiming formal conformance.
+7. **Eight-stage workflow:** present Requirements, Architecture, Design Review, Implementation Planning, Implementation, Review, Verify, and PR in order.
+8. **Setup:** prerequisites, `.env.example` copy, environment loading, MCP setup, and secret handling.
+9. **Validation:** `npm test`, JSON parsing/configuration checks, HITL validation/status commands, and applicable MCP or browser validation.
+10. **Error handling:** separate browser/Todo, MCP/integration, and stage-run/approval behavior.
+11. **Unresolved decisions and remaining work:** Confluence title lookup and mismatch between the prior architecture proposal and current implementation.
+12. **Traceability and status links:** requirements, architecture, workflow, checkpoint state, and status tooling.
+
+A current implementation mismatch must not be hidden in a status table. It should be stated explicitly: source currently loads/saves `copilotTodo.tasks.v1` and has custom/responsive CSS, while the earlier architecture proposal targets ephemeral state and default presentation. The proposal is not evidence of implemented runtime behavior.
+
+## Repository-to-README Evidence Flow
+
+1. Read the approved requirements and classify each README statement as implemented, proposed/target, deferred/out of scope, pending/blocked, or unresolved.
+2. Inspect source and tests for implementation claims.
+   - `src/app.js` is evidence for trimming, blank rejection, text rendering, deletion, storage load/save, and storage-failure fallback.
+   - `src/index.html` is evidence for semantic form/label/list structure and live-region markup.
+   - `src/styles.css` is evidence for custom styling and responsive rules.
+   - `tests/app.test.js` is evidence for normalization, persistence, storage failure, DOM add/delete, and reload behavior.
+3. Inspect workflow artifacts for process claims.
+   - `AGENTS.md` defines stage ownership and transient/permanent retry boundaries.
+   - `docs/WORKFLOW.md` and scripts define stage sequence and HITL gates.
+   - `docs/checkpoints/state.json` and `docs/checkpoints/README.md` provide a status snapshot and decision-record format.
+4. Inspect setup/MCP artifacts for commands and configuration claims.
+   - `package.json` defines `npm test`.
+   - `.env.example` supplies the local variable template.
+   - `mcp.json` registers GitHub, Playwright, and `agentic-sdlc` servers.
+   - `mcp/README.md` identifies server tools and approval constraints.
+5. Write only claims supported by these artifacts. Mark external operations conditional because no external call or result is established by this README architecture.
+6. Review for conflicting truth: never call a proposal implemented, never invent a ticket or URL, and never imply that a service request succeeded without a returned result.
+
+## Implemented vs Proposed Status Model
+
+| Label | Meaning in README | Example |
+|---|---|---|
+| **Implemented** | Verified by current source and/or tests | Add/delete, trimming, localStorage load/save, DOM text rendering, storage fallback |
+| **Approved proposal / target** | Present in approved requirements or architecture but not proved by current source | Earlier target of ephemeral state and default presentation; target behavior remains separate from current runtime |
+| **Deferred / out of scope** | Explicitly excluded for the current cycle | Due dates, editing, completion, backend persistence, advanced/responsive redesign |
+| **Pending / blocked** | Recorded checkpoint or unresolved operational state | Architecture approval pending; Confluence title resolution unresolved |
+| **Unresolved** | A repository gap with no decided implementation | Exact title-to-page-ID lookup mechanism |
+
+The README should use these labels directly or in a table/legend. The checked-in `docs/checkpoints/state.json` is an evidence snapshot; it should not be described as current at all times. At the time of this architecture artifact, the snapshot recorded requirements as approved and architecture as pending.
+
+## Application and Workflow/Framework Structure
+
+### Todo application structure
+
+- `src/index.html`: static browser document, semantic form/label, text input, submit button, task list, live region, and script/style links.
+- `src/styles.css`: custom styling and responsive CSS for the existing browser UI.
+- `src/app.js`: DOM event handling, task normalization and ID creation, localStorage adapter, task mutation, and DOM rendering. It is vanilla JavaScript, not a framework application.
+- `tests/app.test.js`: Node test coverage for validation, persistence parsing, storage failures, and DOM behavior.
+- `package.json`: private Node package with a single `npm test` script.
+
+### Repository workflow/framework structure
+
+- `.github/agents/` and the root orchestrator contract: stage ownership and ordered handoff.
+- `.github/prompts/`, `instructions/`, `hooks/`, and `skills/`: reusable Copilot workflow behavior and policy.
+- `mcp/` and `mcp/server.py`: local Python FastMCP tools for Jira read/create, Confluence read/create, and workflow state.
+- `scripts/`: state/run/approval recording and HITL-chain validation.
+- `docs/checkpoints/`: detailed approvals plus machine-readable `state.json`.
+- `docs/templates/`: stage document templates.
 
 ## Data Flow
 
-### Todo create/edit/clear flow
+### README claim flow
 
-1. On load, the localStorage adapter reads `copilotTodo.tasks.v1`.
-2. It accepts legacy objects with `id` and `name` and normalizes them to in-memory tasks with no `dueDate` property. It rejects malformed entries, duplicate IDs, and whitespace-only names while retaining valid legacy entries.
-3. Create: the controller trims the task name, validates an optional date, adds the task with `dueDate` only when present, persists the task array, and rerenders.
-4. Edit: the selected task receives a valid date through the edit UI, persisted with its existing ID and name.
-5. Clear: the controller removes `dueDate` from the selected task, persists the task array, and rerenders without a due-date label.
-6. A storage write failure leaves the in-memory state and current UI usable, but persistence is not claimed successful.
+```text
+Repository evidence
+  -> source and artifact inspection
+  -> status classification
+  -> README section draft
+  -> internal repository-link/command review
+  -> human architecture approval
+  -> later implementation planning and README update
+```
 
-### Requirements input flow
+No README claim is promoted to implemented status solely because it appears in an earlier proposal. Source or tests must establish the implementation fact.
 
-1. Read `input/user-story.md`; missing or empty input stops the requirements stage and requests user input.
-2. Parse exactly one of `jira`, `confluence`, or `text`. Multiple or unknown source types are invalid; chat is not a fallback source.
-3. For `jira`, read only with the Jira key through the MCP read tool. Jira key `EPMCDMETST-84151` maps to the returned issue ID `14772797` and is the traceability pair for this story.
-4. For `confluence`, resolve the exact title to a page ID using an approved resolver approach, then read with `confluence_get_page`.
-5. For `text`, use the complete source text directly. No external retrieval occurs.
-6. Ask 2-3 focused, story-specific clarifying questions before updating requirements.
-7. Revise only requirements related to the selected source. Preserve unrelated requirements. If a conflict is found, present it to the human and do not silently overwrite the existing requirement.
+### Newcomer setup and validation flow
 
-### Approval and commit flow
+1. Read the README project and repository status sections.
+2. Inspect `package.json` and run `npm test` after the Node test runner environment is available.
+3. Copy `.env.example` to local `.env` only if MCP integration setup is needed.
+4. Load or enter required values in the local shell/environment; do not commit credentials.
+5. Inspect `mcp.json` and relevant JSON hooks as configuration evidence.
+6. Run applicable MCP/configuration and HITL checks.
+7. Use `scripts/agent-status.ps1` and `docs/checkpoints/state.json` to inspect workflow status.
 
-1. Architecture work proposes `docs/checkpoints/architecture-approval.md` for human review.
-2. Approval is separate from commit consent. An approved architecture stage never creates a commit automatically.
-3. After stage approval, the orchestrator asks for explicit commit confirmation.
-4. If confirmed, prepare a stage-scoped file/hunk plan covering only the approved stage artifact, its approval/checkpoint evidence, central state/run record, and stage-owned code or tests.
-5. Exclude secrets and unrelated files or hunks. Create exactly one commit for the stage. If declined, pause and do not proceed until the decision is resolved.
+The README must not present MCP or Playwright as having been run unless returned evidence exists. The checked-in setup instructions support local configuration checks, not successful external operations.
 
 ## Interfaces and Contracts
 
-### Task data contract
+### README claim contract
 
-```text
-Task {
-  id: string,
-  name: string,
-  dueDate?: string  // YYYY-MM-DD; absent when no due date
-}
+Each durable README statement should have:
+
+- an evidence source or existing repository link;
+- a status label, when implementation status is relevant;
+- a command or path that exists, or a clearly marked conditional section;
+- no credential, private URL, ticket key, or external result that is not repository-evidenced.
+
+### Section contract
+
+- Newcomer sections must be actionable and not merely descriptive.
+- File/folder links must be relative and point to existing paths.
+- Commands must match existing scripts or package configuration.
+- External integration capabilities must be qualified as configuration/tool capabilities, not successful operations.
+- Proposed and implemented states must appear together only with an explicit label that prevents confusion.
+
+### Workflow contract
+
+The README should state:
+
+- each stage stops at a human approval gate;
+- stage artifacts and checkpoint approvals are separate concepts;
+- approval of the architecture stage does not equal commit consent;
+- commit or PR creation requires the separately documented approvals;
+- PR creation is draft-only until the documented human process marks it ready;
+- approval and commit confirmation are separate decisions.
+
+### Validation contract
+
+The README may reproduce only these repository-supported commands:
+
+```powershell
+npm test
+Get-Content mcp.json -Raw | ConvertFrom-Json
+Get-Content .github/hooks/agentic-sdlc.json -Raw | ConvertFrom-Json
+& .\.venv\Scripts\python.exe -m compileall -q mcp
+.\scripts\validate-hitl-chain.ps1
+.\scripts\agent-status.ps1
 ```
 
-- `id` and `name` are required, as in the existing model.
-- `dueDate` is optional; `null` from external stored content is not required and should be normalized as absent.
-- Legacy `{id, name}` records remain valid and load without a due date.
-- Persistence uses the existing key `copilotTodo.tasks.v1` and JSON-array storage; do not migrate in-place by discarding unknown fields.
+`validate-hitl-chain.ps1` is a chain check and is not evidence that the chain is complete while approval files remain missing or non-approved. `npm test` is the only package test command declared in `package.json`.
 
-### Requirements source contract
+## Error-Handling Subsections
 
-```text
-source_type: jira | confluence | text
-source_value: <key | exact page title | complete text>
-```
+### Todo input and browser storage
 
-Exactly one supported source type is required. Missing or empty files block progression.
+- Empty or whitespace-only input: implemented JavaScript returns no task and no mutation.
+- Valid input: task names are trimmed; a generated ID and trimmed name are added, the input is cleared, and the list is rerendered.
+- Task deletion: remove only the matching selected task ID and rerender.
+- Storage load/save: malformed JSON or invalid stored entries are ignored/fallback to an empty list; exceptions and missing storage return safe local behavior.
+- Persistence failure: the code keeps in-memory operations usable and returns a save failure; it does not claim external or durable success.
+- DOM rendering: user task names use text-content APIs rather than HTML interpretation.
 
-### Read-only external contract
+The README must not state that browser storage redesign is complete. It is a mismatch area where earlier proposed architecture conflicts with current source behavior.
 
-- Jira: `jira_get_issue(issue_key)`; read access only.
-- Confluence: `confluence_get_page(page_id)`; read access only.
-- There is no architecture-time Jira or Confluence read/write operation; external access is a contract for the requirements stage and must remain read-only.
+### MCP request handling
 
-### UI contract
+- Inputs and URLs/IDs must be validated according to MCP tool contracts; invalid input is a permanent failure and is not retried.
+- Jira create and Confluence create operations require their approval constraints.
+- Confluence reads accept a page ID; title-to-page-ID resolution is unresolved and must not be guessed.
+- GitHub authentication is managed by the GitHub MCP client, while local Jira/Confluence credentials belong in local environment variables.
+- Transient infrastructure failures may be retried only when the repository policy marks them transient and the attempt limit permits it.
+- Permanent failures, permission denials, invalid commands, and ambiguous side effects stop or block progression.
 
-- Creation exposes task name plus optional due-date input.
-- A task created with a due date renders that exact date string.
-- A task created without a due date renders no due-date label.
-- Editing exposes change and clear actions; clearing removes the optional date.
+### Stage-run and approval handling
+
+- Start and end events should be recorded through the stage-run mechanism for the active workflow.
+- Failure text must be sanitized and include stage/step and attempt context without credentials or unrelated sensitive content.
+- Maximum attempts are three, with only transient failures eligible for retry and with the repository-defined waits.
+- Resume the failed step; do not blindly restart a workflow or repeat an uncertain create/delete operation.
+- Missing, rejected, or changes-requested approval blocks later stages. The README must not imply progression occurred.
+- PR creation remains draft-only and requires the documented approval process.
 
 ## Security, Resilience, Scaling, and Observability
 
 ### Security
 
-- Render task names and due dates through text APIs, not HTML interpretation.
-- Do not log credentials or stored task content.
-- Keep MCP tokens in environment variables and never commit secrets.
-- Commit planning verifies staged file lists and hunk ownership; unrelated files and secret-bearing changes are excluded.
-- No authentication or backend authorization layer is introduced because the approved scope is browser-local.
+- Never include PATs, tokens, private URLs, credentials, or secret values in README text or examples.
+- Describe copying `.env.example` to local `.env` and keep secrets out of commits and documentation.
+- GitHub authentication is external to the local `.env` setup.
+- Jira and Confluence read/create operations require least-privilege credentials and explicit approval for writes.
+- Render task names as text, not markup.
 
-### Resilience and Error Handling
+### Resilience
 
-- Missing, malformed, or inaccessible `localStorage` data falls back to an empty list or valid legacy subset, never a page crash.
-- Legacy tasks remain valid when `dueDate` is absent.
-- Invalid due-date strings are rejected and produce no persistence mutation.
-- Storage write failures update only the session state and must be reported in UI behavior or logs when available.
-- MCP retrieval failures classify permanent versus transient; invalid or missing source input is permanent and not retried.
-- Stage or commit operations stop and preserve existing state on permanent failure; transient infrastructure retries follow repository transient-error limits.
+- Todo operations remain usable when storage is unavailable or malformed.
+- Workflow retries are bounded and transient-only; permanent and ambiguous operations stop.
+- The README should describe blocked and approval outcomes instead of assuming success.
 
 ### Scaling
 
-The target is an ordinary small browser-local task collection. Local rendering and JSON serialization scale only within one browser profile; no server, sharding, or multi-device synchronization is assumed.
+No runtime scaling requirement is evidenced for the Todo app or documentation. The README is a static file and should remain concise and navigable; no documentation platform or server is proposed.
 
 ### Observability
 
-There is no server telemetry for this static app. For workflow stages, central run state remains the audit record, with stage/step, attempt count, and sanitized failure information. Architecture and requirement decisions remain traceable in Markdown checkpoint artifacts. Browser runtime metrics are unnecessary unless a later approved requirement introduces them.
+- Workflow observability exists through `docs/checkpoints/state.json`, stage-run records, approval Markdown, `scripts/agent-status.ps1`, and stage-run scripts.
+- Sanitized stage-run failures and retry metadata are the relevant workflow telemetry.
+- No Todo application telemetry requirement or runtime analytics implementation is evidenced.
+- HTML live-region markup is an accessibility behavior, not application telemetry.
+
+## Accessibility and Observability Documentation Contract
+
+The README should report only:
+
+- semantic `main`, `h1`, `form`, `label`, text input, submit button, and `ul` structure;
+- `aria-live="polite"` on the task list;
+- `aria-label` text on Delete controls;
+- `:focus-visible` keyboard-focus styling;
+- no claim of formal WCAG conformance or a completed accessibility audit.
+
+Workflow observability should be described with links to state, approval, status, and run-record evidence. The README must not claim telemetry for the Todo application.
+
+## Setup and Validation Architecture
+
+### Setup inputs
+
+- Required tools: Git, GitHub CLI `gh`, PowerShell, GitHub Copilot/VS Code, and the least-required Jira/Confluence credentials for applicable integrations.
+- Node test runtime: the repository package declares `npm test`.
+- Python/MCP environment: the repository setup examples use `.venv` and `mcp/requirements.txt` for the local server environment.
+- MCP configuration: root `mcp.json` and `.env.example`.
+
+### Validation evidence
+
+- `npm test` for the Node test suite declared in `package.json`.
+- JSON parsing checks for `mcp.json` and the HITL hook configuration.
+- Python compile check for `mcp` when a local virtual environment is available.
+- `validate-hitl-chain.ps1` for full eight-stage approval-chain completeness.
+- `agent-status.ps1` for current stage and approval-record summary.
+- Browser/UI validation is Playwright MCP's configured role; no run is claimed without returned evidence.
+
+## Unresolved Decisions
+
+1. **Confluence title-to-page-ID lookup:** the current MCP `confluence_get_page` path accepts a page ID. A title search/resolution mechanism or explicit human disambiguation step remains unresolved. README text must state this gap rather than suggest a guessed mapping.
+2. **Architecture proposal vs current app behavior:** earlier architecture proposed ephemeral in-memory tasks and default browser presentation, but current source implements localStorage persistence and custom CSS. README text must label target architecture separately and accurately state current behavior.
+3. **Persistence redesign:** removing or migrating `copilotTodo.tasks.v1`, changing browser behavior, or implementing a backend is deferred and not part of this README task.
+4. **Human architecture approval:** this architecture proposal requires a separate human decision. The proposed approval location is `docs/checkpoints/architecture-approval.md`; no approval file or workflow state is to be created or changed during this stage.
 
 ## Tradeoffs
 
-- A browser-only architecture avoids infrastructure cost and credential exposure but cannot synchronize tasks across devices or tabs as an explicit requirement.
-- Omitting a due-date property is more backward-compatible than persisting `null` or migrating every legacy record on load.
-- Keeping date strings separate from `Date` objects avoids timezone and locale drift, at the cost of client-side date arithmetic; no date arithmetic is required.
-- Title resolution is deferred where possible to an explicit open design decision because the current MCP can read only by page ID.
-- A stage approval checkpoint is intentionally not commit consent because the repository requires two separate human decisions.
+- **Comprehensive vs concise:** the README should remain scannable with headings and tables while still covering setup, status, structure, validation, and error handling.
+- **Repository evidence vs convenience:** the README will repeat fewer inferred claims and use explicit status labels instead of synthesizing external behavior.
+- **Current implementation vs approved target:** the README may document both, but it must keep source truth and proposal truth separate.
+- **Single README vs separate status docs:** the README is a newcomer index and should link to detailed status/checkpoint docs rather than duplicate mutable state snapshots.
+- **Static Markdown vs generated docs:** a maintained Markdown file is smaller, immediately inspectable, and consistent with the repository; no build-time documentation system is required.
+- **Detail vs secret safety:** setup examples use variable names and shell prompts rather than operational credentials or private URLs.
 
 ## Rejected Alternatives
 
-- **Framework or backend for this todo feature**: rejected because the approved requirements require only static browser behavior and persistence.
-- **Automatic UTC/ISO datetime conversion**: rejected because due dates are explicitly date-only and timezone-free.
-- **Replacing legacy task objects during load**: rejected because it could invalidate existing tasks and lose backward compatibility.
-- **Chat fallback for requirements intake**: rejected by the approved requirement; missing or empty file input must stop and request user input.
-- **Automatic commit after stage approval**: rejected because approval and commit confirmation are separate required decisions.
-- **Including unrelated files or secret-bearing hunks**: rejected by the stage-scoped commit policy.
+- **Treat the existing architecture proposal as runtime truth:** rejected; source evidence proves localStorage and custom CSS are present.
+- **Use external documentation claims or assume MCP/API success:** rejected; repository evidence and returned operation evidence are required.
+- **Invent a ticket key or operation outcome:** rejected; no ticket key is supplied for this README change, and no external operation is established.
+- **Create or update approval/checkpoint state as part of architecture:** rejected; human approval and later stage progression require the workflow gates.
+- **Use chat input as requirements-source fallback:** rejected; source intake and missing-input behavior remain stop/block conditions.
+- **Claim formal accessibility or telemetry conformance:** rejected; only observed HTML, CSS, live-region, focus, and workflow observability are evidenced.
+- **Use Playwright or external integrations as setup completion evidence:** rejected; browser/integration checks are conditional and no result is assumed.
+- **Put all mutable state directly in the README:** rejected; status snapshots belong in checkpoint files and scripts; the README should link to the live sources.
 
-## Open Architecture Decisions
+## Tradeoffs and Rejected Alternatives
 
-1. **Confluence title-to-page-ID resolution** is unresolved. Options to evaluate in design review include:
-   - an exact-title search endpoint or CQL/search capability outside the current MCP, only if available and explicitly added;
-   - a repository-maintained title-to-ID mapping;
-   - human disambiguation when duplicate titles or no match is found.
+This section combines the stage-level tradeoffs and rejected alternatives required by the architecture template.
 
-   The current MCP exposes `confluence_get_page(page_id)` only, with no title lookup tool. Therefore, a title source must not be silently converted or guessed. Duplicate titles require a page-ID choice or an explicit ambiguity outcome.
-2. **Task edit UI shape** (inline controls or a modal) is left to design review and implementation; both are valid if they provide change and clear actions and preserve date-only text.
-3. **Storage write feedback** should be resolved in design review, while preserving the requirement that session state remain usable on write failure.
-4. **Commit/hunk tooling** is an implementation detail; eligible scope must be explicitly validated before staging.
+## Traceability
+
+| README requirement | Architecture response | Evidence |
+|---|---|---|
+| README-01: project/application and Agentic SDLC introduction | Purpose, audiences, application and workflow structures, and evidence flow | [docs/requirements.md](requirements.md), [src/](../src/) |
+| README-02: repository map | Repository map and component responsibilities | Root files/folders listed in requirements; [AGENTS.md](../AGENTS.md) |
+| README-03: implemented/proposed/deferred status | Status model and implemented/current mismatch section | [src/app.js](../src/app.js), [docs/architecture.md](architecture.md), [docs/checkpoints/state.json](checkpoints/state.json) |
+| README-04: eight-stage workflow and gates | Workflow section, stage contract, and draft-PR constraint | [docs/WORKFLOW.md](WORKFLOW.md), [AGENTS.md](../AGENTS.md), [docs/checkpoints/README.md](checkpoints/README.md) |
+| README-05: application and workflow/MCP errors | Todo, MCP, stage-run, retry, and approval error subsections | [tests/app.test.js](../tests/app.test.js), [AGENTS.md](../AGENTS.md), [mcp/README.md](../mcp/README.md) |
+| README-06: setup and validation | Setup/validation flow and exact repository-supported commands | [package.json](../package.json), [.env.example](../.env.example), [docs/SETUP.md](SETUP.md), [mcp.json](../mcp.json) |
+| README-07: accessibility and observability | Explicit evidence limits and workflow observability sources | [src/index.html](../src/index.html), [src/styles.css](../src/styles.css), [docs/checkpoints/state.json](checkpoints/state.json) |
+| README-08: unresolved decisions and mismatch | Unresolved decisions and mismatch documentation | [docs/requirements.md](requirements.md), [src/app.js](../src/app.js), [docs/architecture.md](architecture.md) |
+| README-09: documentation-only, newcomer-readable | Scope and boundaries; no repository behavior changes | This architecture artifact and the approval requirement |
+| README-10: existing links/commands and `.env.example` | Interface and validation contracts; repository-relative links | [.env.example](../.env.example), [package.json](../package.json), existing scripts |
 
 ## Scope and Boundaries
 
-Stage 2 changes architecture documentation only. It performs no Jira or Confluence fetch or write, no application code or test edit, no workflow state edit, no approval-file edit, and no commit.
+This architecture stage changes `docs/architecture.md` only. It does not edit `README.md`, source, tests, scripts, MCP/configuration files, checkpoint state, approval records, or later-stage artifacts. It does not create `docs/checkpoints/architecture-approval.md` or record approval. It makes no external Jira, Confluence, GitHub, or Playwright operation and creates no commit.
+
+The architecture proposal requires explicit human approval in the separate checkpoint process. After that approval is granted, README implementation remains a later stage with its own design/implementation planning and approval controls as applicable.

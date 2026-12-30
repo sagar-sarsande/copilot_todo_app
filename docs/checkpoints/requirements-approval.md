@@ -39,3 +39,10 @@
 - Timestamp: 2026-12-29T09:12:13.3022049Z
 - Decision: Simple TODO baseline requirements accepted from Jira EPMCDMETST-84156 with task-name trimming.
 - Conditions: Ask separately before committing this stage's related files.
+
+# Approval: README requirements
+- Status: approved
+- Human: SagarSarsande
+- Timestamp: 2026-12-30T10:56:31.7380000Z
+- Decision: README requirements accepted
+- Conditions: Comprehensive repository-grounded documentation; proceed to architecture after approval.

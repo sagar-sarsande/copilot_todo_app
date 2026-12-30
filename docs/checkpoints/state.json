@@ -1,8 +1,8 @@
-﻿{
+{
     "schemaVersion":  1,
     "workflow":  "agentic-sdlc",
-    "currentStage":  "requirements",
-    "updatedAt":  "2026-12-29T09:12:41.3371439Z",
+    "currentStage":  "pr",
+    "updatedAt":  "2026-12-30T06:35:28.8626552Z",
     "stageRuns":  [
                       {
                           "runId":  "372ea41d-c08e-4214-b0fa-8b5ea13c67b7",
@@ -203,6 +203,226 @@
                           "errorType":  null,
                           "error":  null,
                           "timestamp":  "2026-12-29T09:10:44.8692627Z"
+                      },
+                      {
+                          "runId":  "4ca71c33-2709-42e1-8789-420fb415df6d",
+                          "stage":  "architecture",
+                          "attempt":  1,
+                          "event":  "started",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-29T09:15:28.6366303Z"
+                      },
+                      {
+                          "runId":  "4ca71c33-2709-42e1-8789-420fb415df6d",
+                          "stage":  "architecture",
+                          "attempt":  1,
+                          "event":  "succeeded",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-29T09:18:05.9419248Z"
+                      },
+                      {
+                          "runId":  "8f4e62c1-b01a-4455-a7e8-0f129c1842a1",
+                          "stage":  "design-review",
+                          "attempt":  1,
+                          "event":  "started",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-29T09:22:33.4478284Z"
+                      },
+                      {
+                          "runId":  "8f4e62c1-b01a-4455-a7e8-0f129c1842a1",
+                          "stage":  "design-review",
+                          "attempt":  1,
+                          "event":  "failed",
+                          "transient":  false,
+                          "errorType":  "AgentToolingUnavailable",
+                          "error":  "Design-review agent could not write docs/design-review.md because no file-writing or patch tool was available.",
+                          "timestamp":  "2026-12-29T09:24:43.9183480Z"
+                      },
+                      {
+                          "runId":  "b1e27378-831a-4d0c-935b-f684296822f7",
+                          "stage":  "design-review",
+                          "attempt":  1,
+                          "event":  "started",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-29T09:26:11.0241546Z"
+                      },
+                      {
+                          "runId":  "b1e27378-831a-4d0c-935b-f684296822f7",
+                          "stage":  "design-review",
+                          "attempt":  1,
+                          "event":  "succeeded",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-29T09:26:50.5546291Z"
+                      },
+                      {
+                          "runId":  "c084e9ab-a849-4128-a250-9cb67a8ae3b2",
+                          "stage":  "requirements",
+                          "attempt":  1,
+                          "event":  "started",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-30T05:33:41.6784656Z"
+                      },
+                      {
+                          "runId":  "c084e9ab-a849-4128-a250-9cb67a8ae3b2",
+                          "stage":  "requirements",
+                          "attempt":  1,
+                          "event":  "succeeded",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-30T05:33:41.8367986Z"
+                      },
+                      {
+                          "runId":  "60b0dbd0-ff66-4828-b408-8f260cd9b396",
+                          "stage":  "architecture",
+                          "attempt":  1,
+                          "event":  "started",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-30T05:54:45.1474490Z"
+                      },
+                      {
+                          "runId":  "60b0dbd0-ff66-4828-b408-8f260cd9b396",
+                          "stage":  "architecture",
+                          "attempt":  1,
+                          "event":  "succeeded",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-30T05:54:45.3038669Z"
+                      },
+                      {
+                          "runId":  "c7a5a8d7-f8b1-401d-a937-efbc75152d51",
+                          "stage":  "design-review",
+                          "attempt":  1,
+                          "event":  "started",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-30T06:01:00.3718905Z"
+                      },
+                      {
+                          "runId":  "c7a5a8d7-f8b1-401d-a937-efbc75152d51",
+                          "stage":  "design-review",
+                          "attempt":  1,
+                          "event":  "succeeded",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-30T06:01:00.4550663Z"
+                      },
+                      {
+                          "runId":  "d2e7d3ab-aecc-41b1-ad96-cf5d79c35c64",
+                          "stage":  "planning",
+                          "attempt":  1,
+                          "event":  "started",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-30T06:08:05.2171216Z"
+                      },
+                      {
+                          "runId":  "d2e7d3ab-aecc-41b1-ad96-cf5d79c35c64",
+                          "stage":  "planning",
+                          "attempt":  1,
+                          "event":  "succeeded",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-30T06:08:05.4583461Z"
+                      },
+                      {
+                          "runId":  "367ab477-e933-445b-96f2-1088213b6421",
+                          "stage":  "implementation",
+                          "attempt":  1,
+                          "event":  "started",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-30T06:11:35.5016395Z"
+                      },
+                      {
+                          "runId":  "367ab477-e933-445b-96f2-1088213b6421",
+                          "stage":  "implementation",
+                          "attempt":  1,
+                          "event":  "succeeded",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-30T06:11:35.6880583Z"
+                      },
+                      {
+                          "runId":  "963250c6-a3fb-40b5-9993-e01151268241",
+                          "stage":  "review",
+                          "attempt":  1,
+                          "event":  "started",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-30T06:19:12.5746993Z"
+                      },
+                      {
+                          "runId":  "963250c6-a3fb-40b5-9993-e01151268241",
+                          "stage":  "review",
+                          "attempt":  1,
+                          "event":  "succeeded",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-30T06:19:12.8979365Z"
+                      },
+                      {
+                          "runId":  "ec242640-c670-4022-809a-952f5e113582",
+                          "stage":  "verify",
+                          "attempt":  1,
+                          "event":  "started",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-30T06:27:54.1739850Z"
+                      },
+                      {
+                          "runId":  "ec242640-c670-4022-809a-952f5e113582",
+                          "stage":  "verify",
+                          "attempt":  1,
+                          "event":  "succeeded",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-30T06:27:54.4062601Z"
+                      },
+                      {
+                          "runId":  "38a53a5e-815f-49f8-8fe0-dc3c9464576c",
+                          "stage":  "pr",
+                          "attempt":  1,
+                          "event":  "started",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-30T06:35:28.7946319Z"
+                      },
+                      {
+                          "runId":  "38a53a5e-815f-49f8-8fe0-dc3c9464576c",
+                          "stage":  "pr",
+                          "attempt":  1,
+                          "event":  "succeeded",
+                          "transient":  null,
+                          "errorType":  null,
+                          "error":  null,
+                          "timestamp":  "2026-12-30T06:35:28.8626552Z"
                       }
                   ],
     "stages":  {
@@ -212,37 +432,37 @@
                                         "approval":  "docs/checkpoints/requirements-approval.md"
                                     },
                    "architecture":  {
-                                        "status":  "pending",
+                                        "status":  "approved",
                                         "artifact":  "docs/architecture.md",
                                         "approval":  "docs/checkpoints/architecture-approval.md"
                                     },
                    "design-review":  {
-                                         "status":  "pending",
+                                         "status":  "approved",
                                          "artifact":  "docs/design-review.md",
                                          "approval":  "docs/checkpoints/design-review-approval.md"
                                      },
                    "planning":  {
-                                    "status":  "pending",
+                                    "status":  "approved",
                                     "artifact":  "docs/impl-plan.md",
                                     "approval":  "docs/checkpoints/planning-approval.md"
                                 },
                    "implementation":  {
-                                          "status":  "pending",
-                                          "artifact":  "scripts/record-stage-run.ps1",
+                                          "status":  "approved",
+                                          "artifact":  "README.md",
                                           "approval":  "docs/checkpoints/implementation-approval.md"
                                       },
                    "review":  {
-                                  "status":  "pending",
+                                  "status":  "approved",
                                   "artifact":  "docs/code-review.md",
                                   "approval":  "docs/checkpoints/review-approval.md"
                               },
                    "verify":  {
-                                  "status":  "pending",
+                                  "status":  "approved",
                                   "artifact":  "docs/test-evidence.md",
                                   "approval":  "docs/checkpoints/verify-approval.md"
                               },
                    "pr":  {
-                              "status":  "pending",
+                              "status":  "in-review",
                               "artifact":  "docs/pr-description.md",
                               "approval":  "docs/checkpoints/pr-approval.md"
                           }
