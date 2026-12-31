@@ -1,27 +1,48 @@
 ## Summary
-This change delivers a browser-only Todo app for adding, viewing, and deleting tasks, with task names trimmed and persisted through `localStorage`. It uses semantic HTML, basic accessible styling, and vanilla JavaScript without backend or runtime dependencies.
+
+This draft PR updates the root README into a comprehensive newcomer guide for both the Todo application and the Agentic SDLC framework. It also preserves the repository workflow documentation, approval checkpoints, review findings, implementation plan, and verification evidence.
+
+## Draft PR
+
+- PR: https://github.com/sagar-sarsande/copilot_todo_app/pull/1
+- Mode: draft
+- Status: not ready for review
 
 ## Changes Made
-- Added the static interface in `src/index.html` and accessible, responsive styling with visible focus states in `src/styles.css`.
-- Implemented task validation, stable task IDs, text-safe rendering, per-task deletion, and resilient persistence in `src/app.js` using the `copilotTodo.tasks.v1` key.
-- Added Node test coverage in `tests/app.test.js`; `package.json` exposes it through `npm test`.
-- Integration status: browser `localStorage` is the sole runtime persistence integration. No Jira, Confluence, or external GitHub operation was performed; no PR has been created.
+
+- Added framework/application orientation and a repository folder responsibility map.
+- Documented implemented Todo behavior separately from approved proposals and deferred work.
+- Added the eight-stage workflow, human approval gates, commit/PR boundaries, and draft-PR constraint.
+- Added setup, validation, MCP, browser-storage, retry, transient/permanent failure, and stage-run error handling.
+- Documented unresolved decisions, remaining concepts, traceability, and live workflow-status sources.
+- Added or updated the SDLC stage artifacts and approvals required for this documentation change.
 
 ## Test Evidence
-- `node --test tests/app.test.js` - passed, 8/8 tests.
-- `npm test` - passed, 8/8 tests (the complete applicable package test suite).
-- Verification evidence and workflow status checks are recorded in `docs/test-evidence.md`; the verification checkpoint is approved.
-- Automated coverage includes trimming and empty input, duplicate task names and ID-specific deletion, safe text rendering, restore/invalid stored data, and unavailable or throwing storage.
+
+- `npm test`: 8/8 tests passed.
+- Mocked MCP retry suite: 13 tests passed.
+- `mcp.json` and `.github/hooks/agentic-sdlc.json`: valid JSON.
+- MCP virtual-environment compile: passed.
+- `validate-hitl-chain.ps1`: passed.
+- `agent-status.ps1`: live status inspected.
+- README relative-link and fragment checks: 64 local links and 3 fragments checked; no missing targets.
+- Final secret-scope and README whitespace checks: passed.
+- Full verification details are recorded in `docs/test-evidence.md`.
 
 ## Known Limitations
-- Tests use Node.js with a fake DOM/storage setup; a real-browser visual/responsive check and live browser `localStorage` check were not performed.
-- Cross-tab synchronization, accessibility audit, and external Jira/Confluence/GitHub integrations are not covered or promised.
-- When browser storage is unavailable or a write fails, the app remains usable in memory for the current page session, but changes are not durable.
+
+- This PR does not change Todo runtime behavior.
+- No live Jira, Confluence, GitHub, or Playwright operation is claimed.
+- Confluence title-to-page-ID lookup remains unresolved.
+- Persistence redesign, editing, completion, due dates, and advanced styling remain deferred.
+- The static link and secret checks do not replace a human documentation review.
 
 ## Reviewer Checklist
-- [ ] Confirm the implementation meets the approved requirements, including trimmed/empty input behavior and deleting only the selected task.
-- [ ] Review the static HTML/CSS/vanilla JavaScript structure and `copilotTodo.tasks.v1` restore/persistence behavior.
+
+- [ ] Confirm the README accurately distinguishes implemented behavior from proposals and deferred work.
+- [ ] Confirm the repository map and workflow section match current files and gate requirements.
+- [ ] Confirm setup and validation commands point to existing repository tools and paths.
+- [ ] Confirm error-handling sections accurately describe Todo, MCP, retry, and approval behavior.
 - [ ] Run `npm test` and confirm all 8 tests pass.
-- [ ] Review text-safe rendering, malformed/unavailable storage handling, semantic labels, and visible keyboard focus.
-- [ ] Confirm the stated browser-test limitations and that no external integration or operation is claimed.
-- [ ] Confirm no secrets or out-of-scope changes are included.
+- [ ] Confirm no credentials or private URLs are included.
+- [ ] Confirm this remains a draft PR and is not marked ready.

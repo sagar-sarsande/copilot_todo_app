@@ -1,60 +1,57 @@
-﻿# Test Evidence
+# Stage 7 Test Evidence
 
 ## Purpose and Traceability
 
-This record captures Stage 7 verification for the approved browser-only Todo implementation. Scope is traced to the [approved requirements](requirements.md), [architecture](architecture.md), [design review](design-review.md), [implementation plan](impl-plan.md), and [code review](code-review.md). The executable suite is defined by [package.json](../package.json) and [tests/app.test.js](../tests/app.test.js); the reviewed implementation is in [src/](../src/).
+Verification covers the documentation-only README change against [requirements](requirements.md) and [implementation plan](impl-plan.md), especially README-01 through README-10. This record captures local command output only. No external Jira, Confluence, GitHub, or Playwright operation was called.
 
-## Scope
+## Scope and Environment
 
-- Focused test scope: the only package test file, `tests/app.test.js`, covering name normalization, validation, task IDs/deletion, storage parsing/persistence/failures, safe rendering, DOM submission, and restore behavior.
-- HITL guard scope: `tests/test-hitl-pretool-hook.ps1`, covering fail-closed payload handling, approval parsing, draft PR creation, destructive publication, and mutating API variants.
-- Complete applicable automated suite: `npm test`, which runs `node --test tests/app.test.js` according to `package.json`.
-- Workflow status scope: read-only output from [`scripts/agent-status.ps1`](../scripts/agent-status.ps1), which reports current workflow stage and recorded approvals.
-- No source implementation files were changed for this verification record.
+- Working directory: repository root (`C:\Users\SagarSarsande\Desktop\Capston_Projects\copilot_captton_projects`).
+- OS: Windows_NT.
+- PowerShell: 5.1.26100.10248.
+- Node.js: v26.15.0; npm: 11.21.3.
+- Python (project virtual environment): 3.15.2.
+- Git: 2.45.1.windows.1.
+- The README link/secret scan used Python standard-library checks. The MCP Python compile used `.venv\Scripts\python.exe`.
 
-## Environment
+## Commands and Results
 
-- Operating system: Microsoft Windows NT 10.0.26300.0
-- Node.js: `v26.15.0`
-- npm: `11.21.3`
-- PowerShell: `5.1.26100.10248`
-- Working directory: repository root
-- Timestamps below are local time with `+05:30` offset, as emitted by `Get-Date -Format o`.
-
-## Execution Evidence
-
-| Command | Started | Finished | Exit status | Observed summary |
-|---|---|---|---:|---|
-| `node --test tests/app.test.js` | 2026-12-28T22:41:06.7108450+05:30 | 2026-12-28T22:41:07.5419806+05:30 | 0 | 8 tests; 8 passed; 0 failed, cancelled, skipped, or todo. |
-| `npm test` | 2026-12-28T22:41:33.8329821+05:30 | 2026-12-28T22:41:36.6999638+05:30 | 0 | Package script invoked `node --test tests/app.test.js`; 8 tests; 8 passed; 0 failed, cancelled, skipped, or todo. |
-| `$ErrorActionPreference = 'Stop'; & .\scripts\agent-status.ps1; exit $LASTEXITCODE` | 2026-12-28T22:43:14.4035381+05:30 | 2026-12-28T22:43:14.7613036+05:30 | 0 | Stage reported `verify: in-review`; prior stages approved; verify approval not recorded; PR pending and approval not recorded. |
-| Inline PowerShell documentation check (required sections, relative links, execution-table structure) | 2026-12-28T22:46:06.4173538+05:30 | 2026-12-28T22:46:06.6326957+05:30 | 0 | 9 required sections; 9 relative Markdown links checked; 0 broken; execution table structure valid. |
-| `& .\tests\test-hitl-pretool-hook.ps1` | 2026-12-29T10:54:17+05:30 | 2026-12-29T10:54:17+05:30 | 0 | 41 PASS lines; 0 failures. |
+| Command/check | Exit status | Observed summary |
+|---|---:|---|
+| `npm test` | 0 | Node test runner: 8 tests, 8 passed, 0 failed, 0 skipped. |
+| `python -m unittest discover -s tests -p test_mcp_http_retry.py -v` | 0 | `Ran 13 tests`; `OK`. This suite uses the repository's mocked/local retry tests; no live integration call was made. |
+| `Get-Content 'mcp.json' -Raw \| ConvertFrom-Json \| Out-Null`; `Get-Content '.github/hooks/agentic-sdlc.json' -Raw \| ConvertFrom-Json \| Out-Null` | 0 | Both MCP registration and HITL hook files parsed as valid JSON. |
+| `if (Test-Path '.\.venv\Scripts\python.exe') { & .\.venv\Scripts\python.exe -m compileall -q mcp; $code=$LASTEXITCODE; Write-Output "virtualenv MCP compile exit: $code"; exit $code } else { Write-Output 'SKIP: .venv\Scripts\python.exe not available'; exit 0 }` | 0 | Virtualenv was available; MCP compile reported exit 0. |
+| `.\scripts\validate-hitl-chain.ps1` | 0 | Output: `HITL chain: all stages approved`. This is validator output, not a verification-stage approval decision. |
+| `.\scripts\agent-status.ps1` | 0 | Current stage reported `review`; verify and PR statuses reported `pending`, each with approval `approved`; earlier listed stages reported approved. |
+| Inline Python standard-library README relative-link, fragment, and secret-scope check | 0 (final check) | 64 relative links checked, 0 missing; 3 fragment links checked, 0 unresolved; 0 literal credential/token/private-key/private-URL pattern hits. |
+| `git diff --check -- README.md` | 0 | No whitespace errors reported for the README diff. |
 
 ## Results Summary
 
-- Focused suite: **PASS** — 8/8 tests passed.
-- Complete applicable npm suite: **PASS** — 8/8 tests passed. `package.json` defines no other test script or suite, so the focused command and package suite cover the same test file.
-- HITL guard focused suite: **PASS** — 41/41 cases passed.
-- Workflow status check: **PASS** — script exited 0 and reported the verify checkpoint still `in-review` with no approval recorded. No workflow stage was advanced.
-- Evidence document quality/link check: **PASS** — 9 required sections present; 9 relative Markdown links checked; 0 broken; evidence table structure valid.
-- Overall execution failures: **0**.
+- The narrow Todo application suite passed 8/8 tests.
+- The applicable local mocked MCP retry suite passed 13 tests.
+- Both requested JSON files parsed, the available virtualenv compiled MCP, and both workflow scripts exited 0.
+- README links and secret-scope checks passed after refining the scan to distinguish credential prompts from literal credentials.
+- No external integration or browser run is claimed.
 
 ## Failures and Remediation
 
-- Failures observed in the commands above: none.
-- Remediation required: none.
+- An initial, overly broad secret-assignment pattern check exited 1 because it matched documented `$env:JIRA_PAT = Read-Host ...` and `$env:CONFLUENCE_PAT = Read-Host ...` prompts. These are interactive variable prompts, not embedded credential values. The check was refined to flag literal credential assignments and high-confidence token, private-key, and private-URL patterns; its final run exited 0 with no hits. No README content was changed for this check.
+- No test, JSON parse, compile, workflow-script, final link/secret-scope, or README diff-whitespace failures remained.
+- At scope inspection the worktree contained other modified tracked files in addition to `README.md`; verification did not edit those files. This report does not claim that the overall worktree is README-only.
 
 ## Limitations
 
-- Automated tests run under Node.js with the suite's fake DOM/storage setup; this run did not perform a real-browser or visual/responsive UI check.
-- No live browser `localStorage`, cross-tab behavior, accessibility audit, or external Jira, Confluence, or GitHub operation was exercised.
-- No external result is asserted. No PR content or PR operation was created.
+- The MCP compile checks syntax/bytecode compilation only; it is not a live server or integration test.
+- The MCP retry tests use local mocks; no external endpoint was contacted.
+- Link/secret scanning is a static local check and cannot establish every semantic fact or detect every possible secret format. README content was also reviewed against the requirements and plan.
+- The HITL validator says all checkpoint approvals are present, while the status script reports verification as pending. Neither output authorizes this agent to approve the verification stage or update workflow state.
 
 ## Documentation Quality and Links
 
-This evidence document is checked for the required sections and valid relative repository links as part of its final review. The referenced source-of-truth artifacts are listed in Purpose and Traceability. Test counts and status are taken from this verification run, not inferred from prior review records.
+The verification checks cover local README targets and fragments. The evidence document itself must have all sections listed here, valid relative links, and complete command/exit-status/result rows; these are checked after writing this file. Relevant references: [README](../README.md), [requirements](requirements.md), [implementation plan](impl-plan.md), [HITL validator](../scripts/validate-hitl-chain.ps1), and [status script](../scripts/agent-status.ps1).
 
-## Human Verification Checkpoint
+## Human Verification Request
 
-Verification evidence is captured for human review. The verify stage remains `in-review`; approval is not recorded. Stop here pending human verification approval.
+This evidence records command results only; it does not grant verification approval. Human verification approval is requested before progression. No approval file, checkpoint, or workflow state was changed.

@@ -31,7 +31,6 @@ GitHub authentication is managed by the official GitHub MCP server and must not 
 - `confluence_get_page`
 - `confluence_create_page`
 - `workflow_state_get`
-- `workflow_state_set`
 
 ## Approval Enforcement
 
